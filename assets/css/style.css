@@ -3,19 +3,19 @@
 /* ===== Base ===== */
 @media screen and (max-width: 512px) {
     html {
-        font-size: 90%;
+        font-size: calc(100% / sqrt(var(--ratio)));
     }
 }
 
 @media screen and (min-width: 1024px) {
     html {
-        font-size: 110%;
+        font-size: calc(100% * sqrt(var(--ratio)));
     }
 }
 
 @media screen and (min-width: 2048px) {
     html {
-        font-size: 120%;
+        font-size: calc(100% * var(--ratio));
     }
 }
 
@@ -383,7 +383,7 @@ article,
 .dirlist li {
     position: relative;
     display: grid;
-    grid-template-columns: 10ch minmax(0, 1fr);
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
     column-gap: var(--space-s);
     align-items: baseline;
 }

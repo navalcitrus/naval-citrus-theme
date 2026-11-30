@@ -1,22 +1,42 @@
-{{ define "main" }}
-<article class="about">
-    <header>
-        <h1 class="post-title">{{ .Title }}</h1>
-    </header>
-    <section class="about-dossier">
-        {{ partial "surface/about-dossier.html" . }}
-    </section>
-    <section class="about-body">
-        {{ .Content }}
-    </section>
-    {{- with .GetTerms "tags" }}
-    <footer>
-        <ul class="post-tags">
-            {{- range . }}
-            <li><a href="{{ .RelPermalink }}" rel="noreferrer">#{{ .LinkTitle }}</a></li>
-            {{- end }}
-        </ul>
-    </footer>
+{{- define "main" }}
+{{- $user := site.Params.fetchUser | default (lower site.Title) }}
+{{- $host := site.Params.fetchHost | default "abyss" }}
+{{- $finger := .Params.finger | default dict }}
+<section class="profile" aria-labelledby="profile-name">
+  {{- partial "surface/diver.html" }}
+  <div class="profile-facts">
+    <h1 id="profile-name" class="profile-name">
+      <span class="fetch-user">{{ $user }}</span> <span class="profile-on">on</span> <span class="fetch-host">{{ $host }}</span>
+    </h1>
+    {{- with .Params.subtitle }}
+    <p class="profile-subtitle">{{ . }}</p>
     {{- end }}
+    <div class="dive-colours" role="img" aria-label="The colours of the dive, from the surface to the abyss">
+      {{- range sort hugo.Data.layers "depth" }}{{ range .colours }}
+      <span style="background: var(--color-{{ . }})"></span>
+      {{- end }}{{ end }}
+    </div>
+    <dl class="profile-rows">
+      {{- range .Params.stats }}
+      <dt>{{ .label }}</dt>
+      <dd>{{ .value | $.RenderString }}</dd>
+      {{- end }}
+      {{- with $finger.project }}
+      <dt>Project</dt>
+      <dd>{{ . | $.RenderString }}</dd>
+      {{- end }}
+      {{- with $finger.plan }}
+      <dt>Plan</dt>
+      <dd>{{ range $i, $step := . }}{{ if $i }} · {{ end }}{{ $.RenderString $step }}{{ end }}</dd>
+      {{- end }}
+      {{- with $finger.since }}
+      <dt>On since</dt>
+      <dd><time datetime='{{ (time .).Format "2006-01-02" }}'>{{ (time .).Format (site.Params.dateFormat | default "2006-01-02") }}</time></dd>
+      {{- end }}
+    </dl>
+  </div>
+</section>
+<article>
+  {{ .Content }}
 </article>
-{{ end }}
+{{- end }}

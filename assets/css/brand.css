@@ -54,6 +54,8 @@
     /* Layout */
     --column-width: 46rem;
     --drawer-width: calc(var(--column-width) / 3);
+    --label-width: 12ch;
+    --diver-size: calc(var(--space-2xl) * pow(var(--ratio), 4));
     --gutter-left: max(var(--space-m), env(safe-area-inset-left, 0px));
     --gutter-right: max(var(--space-m), env(safe-area-inset-right, 0px));
 
@@ -76,29 +78,39 @@
     --radius-panel: var(--line-rule);
     --radius-glass: var(--space-s);
     --radius-pill: 999px;
+    --radius-pocket: var(--space-l);
 
     /* Depth */
     --offset-sticker: var(--space-2xs);
     --shadow-float: 0 0 var(--space-m) var(--shadow-color);
 
-    /* Handmade things */
+    /* Angles */
+    --angle-sun: 112deg;
     --tilt-stamp: -8deg;
+    --tilt-highlight: -32deg;
 
     /* Motion */
     --duration-quick: 0.2s;
     --cursor-blink: 1.1s;
+    --bob-period: 7s;
+    --speck-surface: 2px;
+    --tile-surface: 331px;
+    --drift-surface: 144s;
+    /* the R2 sequence's constants: 1/g and 1/g^2, where g^3 = g + 1 */
+    --r2-x: 0.7548776662;
+    --r2-y: 0.5698402910;
 }
 
 /* ===== Colour ===== */
 
-/* ----- The mix ladder ----- */
+/* ----- The ladder */
 :root {
-    --mix-faint: 5%;
-    --mix-1: 15%;
-    --mix-2: 30%;
-    --mix-3: 45%;
-    --mix-4: 60%;
-    --mix-5: 75%;
+    --ladder-faint: 5%;
+    --ladder-1: 15%;
+    --ladder-2: 30%;
+    --ladder-3: 45%;
+    --ladder-4: 60%;
+    --ladder-5: 75%;
 }
 
 /* ----- Palette ----- */
@@ -141,34 +153,30 @@
 
 /* ----- Derived ----- */
 :root {
-    --color-surface-30: color-mix(in oklab, var(--color-surface), var(--color-mid) var(--mix-2));
-    --color-surface-60: color-mix(in oklab, var(--color-surface), var(--color-mid) var(--mix-4));
+    --color-surface-30: color-mix(in oklab, var(--color-surface), var(--color-mid) var(--ladder-2));
 
-    --color-murk-15: color-mix(in oklab, var(--color-murk), var(--color-void) var(--mix-1));
-    --color-murk-30: color-mix(in oklab, var(--color-murk), var(--color-void) var(--mix-2));
+    --color-murk-30: color-mix(in oklab, var(--color-murk), var(--color-void) var(--ladder-2));
 
-    --color-trench-15: color-mix(in oklab, var(--color-trench), var(--color-void) var(--mix-1));
-    --color-trench-30: color-mix(in oklab, var(--color-trench), var(--color-void) var(--mix-2));
-    --color-trench-45: color-mix(in oklab, var(--color-trench), var(--color-void) var(--mix-3));
+    --color-trench-30: color-mix(in oklab, var(--color-trench), var(--color-void) var(--ladder-2));
 
-    --color-text-30: color-mix(in oklab, var(--color-text), var(--color-whale) var(--mix-2));
-    --color-text-45: color-mix(in oklab, var(--color-text), var(--color-whale) var(--mix-3));
+    --color-text-30: color-mix(in oklab, var(--color-text), var(--color-whale) var(--ladder-2));
+    --color-text-45: color-mix(in oklab, var(--color-text), var(--color-whale) var(--ladder-3));
 
-    --color-text-sunlit: color-mix(in oklab, var(--color-text), var(--color-sunlight) var(--mix-4));
-    --color-title-sunlit: color-mix(in oklab, var(--color-title), var(--color-sunlight) var(--mix-3));
+    --color-text-sunlit: color-mix(in oklab, var(--color-text), var(--color-sunlight) var(--ladder-4));
+    --color-title-sunlit: color-mix(in oklab, var(--color-title), var(--color-sunlight) var(--ladder-3));
 
-    --color-lamplight: color-mix(in oklab, var(--color-lamp), var(--color-paper) var(--mix-4));
+    --color-lamplight: color-mix(in oklab, var(--color-lamp), var(--color-paper) var(--ladder-4));
 
-    --color-unlit: color-mix(in oklab, var(--color-trench), var(--color-whale) var(--mix-1));
+    --color-unlit: color-mix(in oklab, var(--color-trench), var(--color-whale) var(--ladder-1));
 }
 
 /* ----- Tokens ----- */
 :root {
-    --shadow-color: color-mix(in oklab, var(--color-void) var(--mix-2), transparent);
-    --highlight-color: color-mix(in oklab, var(--color-glow) var(--mix-1), transparent);
-    --wash-color: color-mix(in oklab, var(--color-deep) var(--mix-2), transparent);
-    --surface-soft: color-mix(in oklab, var(--color-surface), var(--color-sunlight) var(--mix-faint));
-    --abyss-soft: color-mix(in oklab, var(--color-abyss), var(--color-sunlight) var(--mix-faint));
+    --shadow-color: color-mix(in oklab, var(--color-void) var(--ladder-2), transparent);
+    --highlight-color: color-mix(in oklab, var(--color-glow) var(--ladder-1), transparent);
+    --wash-color: color-mix(in oklab, var(--color-deep) var(--ladder-2), transparent);
+    --surface-soft: color-mix(in oklab, var(--color-surface), var(--color-sunlight) var(--ladder-faint));
+    --abyss-soft: color-mix(in oklab, var(--color-abyss), var(--color-sunlight) var(--ladder-faint));
 }
 
 .layer-surface {
@@ -179,15 +187,17 @@
     --muted-color: var(--color-title-sunlit);
     --accent-color: var(--color-citrus);
     --path-color: var(--color-cream);
-    --edge-color: color-mix(in oklab, var(--color-sunlight) var(--mix-5), transparent);
-    --panel-background: color-mix(in oklab, var(--color-sunlight) var(--mix-faint), transparent);
+    --edge-color: color-mix(in oklab, var(--color-sunlight) var(--ladder-5), transparent);
+    --panel-background: color-mix(in oklab, var(--color-sunlight) var(--ladder-faint), transparent);
     --focus-color: var(--color-citrus);
     --cursor-color: var(--color-citrus);
-    --ground: linear-gradient(180deg, var(--color-surface-30) 0%, var(--color-surface-60) 45%, var(--color-mid) 100%);
+    --water: var(--color-surface-30);
     --speck-color: var(--color-sunlight);
-    --speck-alpha: calc(var(--mix-1) / var(--ratio));
+    --speck-alpha: calc(var(--ladder-1) / var(--ratio));
+    --layer-step: 0;
+    --speck-aspect: 1;
     --drift-dir: -1;
-    --ghost-opacity: var(--mix-1);
+    --ghost-opacity: var(--ladder-1);
 }
 
 .layer-workshop {
@@ -199,18 +209,17 @@
     --accent-color: var(--color-lamp);
     --path-color: var(--color-title);
     --edge-color: var(--color-brass);
-    --panel-background: color-mix(in oklab, var(--color-murk-30) var(--mix-4), transparent);
+    --panel-background: color-mix(in oklab, var(--color-murk-30) var(--ladder-4), transparent);
     --focus-color: var(--color-lamp);
     --cursor-color: var(--color-lamp);
-    --ground:
-        radial-gradient(var(--lamp),
-            color-mix(in oklab, var(--color-lamp) var(--mix-1), transparent) 0%,
-            color-mix(in oklab, var(--color-lamp) var(--mix-faint), transparent) 38%, transparent 72%),
-        linear-gradient(180deg, var(--color-deep) 0%, var(--color-murk) 50%, var(--color-murk-15) 100%);
+    --water: var(--color-deep);
+    --ground-light: var(--lamp-light);
     --speck-color: var(--color-bone);
-    --speck-alpha: var(--mix-1);
+    --speck-alpha: var(--ladder-1);
+    --layer-step: 1;
+    --speck-aspect: pow(var(--ratio), 2);
     --drift-dir: 1;
-    --ghost-opacity: var(--mix-2);
+    --ghost-opacity: var(--ladder-2);
 }
 
 .layer-archive {
@@ -221,15 +230,17 @@
     --muted-color: var(--color-text-45);
     --accent-color: var(--color-glow);
     --path-color: var(--color-title);
-    --edge-color: color-mix(in oklab, var(--color-title) var(--mix-4), transparent);
-    --panel-background: color-mix(in oklab, var(--color-murk-30) var(--mix-4), transparent);
+    --edge-color: color-mix(in oklab, var(--color-title) var(--ladder-4), transparent);
+    --panel-background: color-mix(in oklab, var(--color-murk-30) var(--ladder-4), transparent);
     --focus-color: var(--color-glow);
     --cursor-color: var(--color-lamp);
-    --ground: linear-gradient(180deg, var(--color-deep) 0%, var(--color-murk) 60%, var(--color-murk-15) 100%);
+    --water: var(--color-murk-30);
     --speck-color: var(--color-bone);
-    --speck-alpha: calc(var(--mix-1) / var(--ratio));
+    --speck-alpha: calc(var(--ladder-1) / var(--ratio));
+    --layer-step: 2;
+    --speck-aspect: pow(var(--ratio), 2);
     --drift-dir: 1;
-    --ghost-opacity: var(--mix-3);
+    --ghost-opacity: var(--ladder-3);
 }
 
 .layer-drowned {
@@ -240,22 +251,23 @@
     --muted-color: var(--color-whale);
     --accent-color: var(--color-whale);
     --path-color: var(--color-bone);
-    --edge-color: color-mix(in oklab, var(--color-whale-deep) var(--mix-3), transparent);
-    --panel-background: color-mix(in oklab, var(--color-void) var(--mix-2), transparent);
+    --edge-color: color-mix(in oklab, var(--color-whale-deep) var(--ladder-3), transparent);
+    --panel-background: color-mix(in oklab, var(--color-void) var(--ladder-2), transparent);
     --focus-color: var(--color-lamp);
     --cursor-color: var(--color-lamp);
-    --ground: linear-gradient(180deg, var(--color-trench-15) 0%, var(--color-trench-30) 40%, var(--color-trench-45) 100%);
+    --water: var(--color-trench-30);
 }
 
 body {
-    --main-link-visited-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--muted-color) var(--mix-3));
-    --main-link-hover-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--color-sunlight) var(--mix-3));
+    --ground: var(--ground-light, none), linear-gradient(180deg, var(--water), color-mix(in oklab, var(--water), var(--color-void) var(--ladder-2)));
+    --main-link-visited-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--muted-color) var(--ladder-3));
+    --main-link-hover-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--color-sunlight) var(--ladder-3));
     --nav-link-color: var(--path-color);
-    --rule-color: color-mix(in oklab, var(--edge-color) var(--mix-3), transparent);
-    --panel-border-color: color-mix(in oklab, var(--edge-color) var(--mix-4), transparent);
-    --hud-border-color: color-mix(in oklab, var(--edge-color) var(--mix-5), transparent);
-    --hud-background: color-mix(in oklab, var(--color-murk-30) var(--mix-4), transparent);
-    --opacity-faint: var(--mix-2);
+    --rule-color: color-mix(in oklab, var(--edge-color) var(--ladder-3), transparent);
+    --panel-border-color: color-mix(in oklab, var(--edge-color) var(--ladder-4), transparent);
+    --hud-border-color: color-mix(in oklab, var(--edge-color) var(--ladder-5), transparent);
+    --hud-background: color-mix(in oklab, var(--color-murk-30) var(--ladder-4), transparent);
+    --opacity-faint: var(--ladder-2);
 }
 
 /* ===== The sea ===== */
@@ -264,7 +276,11 @@ html {
     position: relative;
     min-height: 100%;
     background-color: var(--color-murk);
-    --lamp: ellipse 34rem 85vh at max(3.5rem, calc(50% - 20rem)) -3rem;
+    --lamp: ellipse calc(var(--column-width) * 3 / 4) 100lvh at max(var(--space-2xl), calc(50% - var(--column-width) / 2 + var(--space-xl))) calc(-1 * var(--space-xl));
+    --lamp-light: radial-gradient(var(--lamp),
+            color-mix(in oklab, var(--color-lamp) var(--ladder-1), transparent),
+            color-mix(in oklab, var(--color-lamp) calc(var(--ladder-1) / pow(var(--ratio), 4)), transparent) var(--ladder-3),
+            transparent var(--ladder-5));
 }
 
 body::before,
@@ -283,8 +299,9 @@ body::before {
 .layer-workshop::after {
     z-index: -1;
     background: radial-gradient(var(--lamp),
-            color-mix(in oklab, var(--color-lamplight) var(--mix-1), transparent) 0%,
-            color-mix(in oklab, var(--color-lamp) var(--mix-faint), transparent) 38%, transparent 72%);
+            color-mix(in oklab, var(--color-lamplight) var(--ladder-1), transparent),
+            color-mix(in oklab, var(--color-lamp) calc(var(--ladder-1) / pow(var(--ratio), 4)), transparent) var(--ladder-3),
+            transparent var(--ladder-5));
 }
 
 .sea {
@@ -296,12 +313,41 @@ body::before {
     contain: strict;
 }
 
+/* ----- Depth ----- */
+.sea-near {
+    --depth: 0;
+}
+
+.sea-mid {
+    --depth: 1;
+}
+
+.sea-far {
+    --depth: 2;
+}
+
 .sea-layer {
+    --f: pow(var(--ratio), calc(-1 - 2 * var(--depth)));
+    --speck-size-here: calc(var(--speck-surface) / pow(var(--ratio), calc(var(--layer-step) + 2 * var(--depth))));
+    --speck-alpha-here: calc(var(--speck-alpha) / pow(var(--ratio), var(--depth)));
+    --speck: color-mix(in oklab, var(--speck-color) var(--speck-alpha-here), transparent);
+    --speck-dim: color-mix(in oklab, var(--speck-color) calc(var(--speck-alpha-here) / var(--ratio)), transparent);
+    --tile-w: round(nearest, calc(var(--tile-surface) * pow(var(--ratio), calc(var(--layer-step) - 2 * var(--depth)))), 1px);
+    --tile-h: round(nearest, calc(var(--tile-w) * pow(var(--ratio), 0.25)), 1px);
+    --n: calc(1 + 6 * var(--layer-step) + 2 * var(--depth));
+    --speck-at: calc(mod(0.5 + var(--n) * var(--r2-x), 1) * 100%) calc(mod(0.5 + var(--n) * var(--r2-y), 1) * 100%);
+    --speck-2-at: calc(mod(0.5 + (var(--n) + 1) * var(--r2-x), 1) * 100%) calc(mod(0.5 + (var(--n) + 1) * var(--r2-y), 1) * 100%);
+    --specks:
+        radial-gradient(ellipse var(--speck-size-here) calc(var(--speck-size-here) * var(--speck-aspect)) at var(--speck-at),
+            var(--speck) 60%, transparent),
+        radial-gradient(ellipse calc(var(--speck-size-here) / var(--ratio)) calc(var(--speck-size-here) * var(--speck-aspect) / var(--ratio)) at var(--speck-2-at),
+            var(--speck-2, var(--speck-dim)) 60%, transparent);
     position: absolute;
     inset: 0;
 }
 
 .sea-drift {
+    --speed: calc(var(--drift-surface) * pow(var(--ratio), calc(2 * (var(--layer-step) + var(--depth)))));
     position: absolute;
     inset: calc(-1 * var(--tile-h)) 0;
     background-image: var(--specks);
@@ -314,26 +360,6 @@ body::before {
     to {
         transform: translate3d(0, calc(var(--drift-dir) * var(--tile-h)), 0);
     }
-}
-
-.sea-far {
-    --f: 0.35;
-    --speck-alpha-here: calc(var(--speck-alpha) / pow(var(--ratio), 2));
-}
-
-.sea-mid {
-    --f: 0.6;
-    --speck-alpha-here: calc(var(--speck-alpha) / var(--ratio));
-}
-
-.sea-near {
-    --f: 0.85;
-    --speck-alpha-here: var(--speck-alpha);
-}
-
-.sea-layer {
-    --speck: color-mix(in oklab, var(--speck-color) var(--speck-alpha-here), transparent);
-    --speck-dim: color-mix(in oklab, var(--speck-color) calc(var(--speck-alpha-here) / var(--ratio)), transparent);
 }
 
 @supports (animation-timeline: scroll()) {
@@ -357,82 +383,9 @@ body::before {
     }
 }
 
-.layer-surface .sea-far {
-    --tile-w: 97px;
-    --tile-h: 113px;
-    --speed: 380s;
-    --specks:
-        radial-gradient(ellipse 0.8px 0.8px at 12% 15%, var(--speck) 60%, transparent 100%),
-        radial-gradient(ellipse 0.8px 0.8px at 63% 54%, var(--speck-dim) 60%, transparent 100%);
-}
-
-.layer-surface .sea-mid {
-    --tile-w: 193px;
-    --tile-h: 227px;
-    --speed: 248s;
-    --specks:
-        radial-gradient(ellipse 1px 1px at 75% 30%, var(--speck) 60%, transparent 100%),
-        radial-gradient(ellipse 1.5px 1.5px at 25% 61%, var(--speck-dim) 60%, transparent 100%);
-}
-
-.layer-surface .sea-near {
-    --tile-w: 331px;
-    --tile-h: 347px;
-    --speed: 144s;
-    --specks:
-        radial-gradient(ellipse 2px 2px at 46% 82%, var(--speck) 60%, transparent 100%),
-        radial-gradient(ellipse 1.6px 1.6px at 93% 22%, var(--speck-dim) 60%, transparent 100%);
-}
-
-.layer-workshop .sea-far {
-    --tile-w: 89px;
-    --tile-h: 97px;
-    --speed: 480s;
-    --specks:
-        radial-gradient(ellipse 0.6px 1px at 18% 77%, var(--speck) 60%, transparent 100%),
-        radial-gradient(ellipse 0.6px 0.9px at 60% 30%, var(--speck-dim) 60%, transparent 100%);
-}
-
-.layer-workshop .sea-mid {
-    --tile-w: 151px;
-    --tile-h: 173px;
-    --speed: 304s;
-    --specks:
-        radial-gradient(ellipse 0.9px 1.5px at 31% 22%, var(--speck) 60%, transparent 100%),
-        radial-gradient(ellipse 0.8px 1.3px at 72% 64%, var(--speck-dim) 60%, transparent 100%);
-}
-
-.layer-workshop .sea-near {
-    --tile-w: 263px;
-    --tile-h: 281px;
-    --speed: 168s;
-    --specks:
-        radial-gradient(ellipse 1.3px 2.2px at 55% 12%, var(--speck) 60%, transparent 100%);
-}
-
-.layer-archive .sea-far {
-    --tile-w: 131px;
-    --tile-h: 149px;
-    --speed: 680s;
-    --specks:
-        radial-gradient(ellipse 0.6px 0.9px at 40% 60%, var(--speck) 60%, transparent 100%);
-}
-
-.layer-archive .sea-mid {
-    --tile-w: 227px;
-    --tile-h: 241px;
-    --speed: 460s;
-    --specks:
-        radial-gradient(ellipse 0.8px 1.2px at 20% 30%, var(--speck) 60%, transparent 100%);
-}
 
 .layer-archive .sea-near {
-    --tile-w: 389px;
-    --tile-h: 409px;
-    --speed: 288s;
-    --specks:
-        radial-gradient(ellipse 1.1px 1.8px at 70% 50%, var(--speck) 60%, transparent 100%),
-        radial-gradient(ellipse 1.2px 1.2px at 15% 85%, color-mix(in oklab, var(--color-glow) calc(var(--speck-alpha-here) * pow(var(--ratio), 2)), transparent) 60%, transparent 100%);
+    --speck-2: color-mix(in oklab, var(--color-glow) calc(var(--speck-alpha-here) * pow(var(--ratio), 2)), transparent);
 }
 
 /* ===== Stillness ===== */

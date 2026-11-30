@@ -10,6 +10,9 @@
 #   sunlight static sunlight shafts and glints at the top of the page
 #   ls/read  the commands that list a directory and print a page
 #   head     how many entries an index shows per group
+#   meta     pages carry the meta strip (date, #tags) under their title
+#   colours  the layer's water and its light, from the palette (`--color-<name>`)
+#   host     overrides the prompt host
 
 [surface]
 depth = 1
@@ -17,6 +20,7 @@ ladder = "surface, first of three"
 badge = true
 specks = true
 sunlight = true
+colours = ["surface", "citrus"]
 
 [workshop]
 depth = 2
@@ -27,6 +31,8 @@ prompt = true
 specks = true
 ls = "ls -t"
 read = "cat"
+meta = true
+colours = ["mid", "lamp"]
 
 [archive]
 depth = 3
@@ -37,9 +43,12 @@ specks = true
 ls = "ls -li"
 read = "less"
 head = 5
+meta = true
+colours = ["deep", "glow"]
 
 [drowned]
 depth = 4
 ladder = "below the charted layers"
-host = "ab▒ss"
 prompt = true
+colours = ["abyss", "bone"]
+host = "ab▒ss"

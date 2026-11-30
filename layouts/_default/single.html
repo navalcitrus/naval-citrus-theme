@@ -2,7 +2,9 @@
 <article>
   <header>
     <h1 class="post-title">{{ .Title }}</h1>
+    {{- if (partial "layer.html" .).meta }}
     {{- partial "post-meta.html" (dict "page" .) }}
+    {{- end }}
   </header>
   {{ .Content }}
 </article>

@@ -37,193 +37,285 @@
     color: var(--main-link-unvisited-color);
 }
 
-.fetch {
-    --avatar-size: calc(var(--space-2xl) * var(--ratio));
+/* ===== Sunlight ===== */
+.sunlight {
+    --shaft-width: 8%;
+    --shaft-0: color-mix(in oklab, var(--color-sunlight) var(--ladder-faint), transparent);
+    --shaft-up: color-mix(in oklab, var(--color-sunlight) calc(var(--ladder-faint) * var(--ratio)), transparent);
+    --shaft-down: color-mix(in oklab, var(--color-sunlight) calc(var(--ladder-faint) / var(--ratio)), transparent);
+    --half-0: calc(var(--shaft-width) / 2);
+    --half-up: calc(var(--shaft-width) * var(--ratio) / 2);
+    --half-down: calc(var(--shaft-width) / var(--ratio) / 2);
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    height: 100lvh;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--angle-sun), transparent calc(12% - var(--half-up)), var(--shaft-up) 12%, transparent calc(12% + var(--half-up))),
+        linear-gradient(var(--angle-sun), transparent calc(34% - var(--half-0)), var(--shaft-0) 34%, transparent calc(34% + var(--half-0))),
+        linear-gradient(var(--angle-sun), transparent calc(61% - var(--half-up)), var(--shaft-up) 61%, transparent calc(61% + var(--half-up))),
+        linear-gradient(var(--angle-sun), transparent calc(82% - var(--half-down)), var(--shaft-down) 82%, transparent calc(82% + var(--half-down)));
+    mask-image: linear-gradient(to bottom,
+            var(--color-void),
+            color-mix(in oklab, var(--color-void) calc(100% / pow(var(--ratio), 2)), transparent) var(--ladder-2),
+            color-mix(in oklab, var(--color-void) calc(100% / pow(var(--ratio), 4)), transparent) var(--ladder-4),
+            transparent);
+}
+
+.glint,
+.cross-section li::after {
+    position: absolute;
+    background: url("/images/glint.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.sunlight .glint:first-child {
+    top: 10%;
+    right: 16%;
+    width: calc(var(--space-m) * var(--ratio));
+    aspect-ratio: 1;
+    opacity: var(--ladder-5);
+}
+
+.sunlight .glint:last-child {
+    top: 22%;
+    right: 27%;
+    width: var(--space-s);
+    aspect-ratio: 1;
+    opacity: var(--ladder-3);
+}
+
+/* ===== Links ===== */
+.layer-surface main a,
+.layer-surface main a:visited {
+    text-decoration: none;
+    border-bottom: var(--line-hairline) solid var(--rule-color);
+}
+
+.layer-surface main a:hover {
+    border-bottom-color: currentColor;
+}
+
+/* ===== Home ===== */
+.open-water {
     display: grid;
-    grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--diver-size);
     gap: var(--space-l);
     align-items: start;
 }
 
-.fetch-avatar {
-    display: block;
-    width: var(--avatar-size);
-    height: var(--avatar-size);
-    margin: 0;
-    object-fit: cover;
-    background: var(--surface-soft);
-    border: var(--line-hairline) solid var(--panel-border-color);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-float);
-}
-
-.fetch-avatar--placeholder {
+.cross-section {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted-color);
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-m) var(--space-l) var(--space-l) var(--space-m);
+    border-radius: var(--radius-pocket);
+    background: linear-gradient(180deg,
+            transparent var(--ladder-2),
+            color-mix(in oklab, var(--color-deep) var(--ladder-2), transparent) var(--ladder-4),
+            color-mix(in oklab, var(--color-deep) var(--ladder-3), transparent));
 }
 
-.fetch-title {
-    margin: 0;
-    line-height: var(--leading-tight);
-    font-weight: var(--weight-medium);
-    color: var(--main-title-color);
-}
-
-.fetch-at {
-    color: var(--muted-color);
-}
-
-.fetch-user {
-    color: var(--main-title-color);
-}
-
-.fetch-host {
-    color: var(--main-header-color);
-}
-
-.fetch-bar {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: var(--space-2xs);
-    margin: var(--space-xs) 0 var(--space-s);
-}
-
-.fetch-bar .swatch {
-    height: var(--space-xs);
-    border: var(--line-hairline) solid var(--panel-border-color);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-float);
-}
-
-.fetch-bar .s1 {
-    background: var(--color-surface);
-}
-
-.fetch-bar .s2 {
-    background: var(--color-mid);
-}
-
-.fetch-bar .s3 {
-    background: var(--color-deep);
-}
-
-.fetch-bar .s4 {
-    background: var(--color-abyss);
-}
-
-.fetch-bar .s5 {
-    background: var(--main-header-color);
-}
-
-.fetch-bar .s6 {
-    background: var(--main-title-color);
-}
-
-.fetch-bar .s7 {
-    background: var(--main-link-visited-color);
-}
-
-.fetch-bar .s8 {
-    background: var(--main-link-hover-color);
-}
-
-.fetch-subtitle {
-    margin: 0 0 var(--space-s);
-    color: var(--muted-color);
-}
-
-.fetch-kv {
-    display: grid;
-    gap: var(--space-xs);
+.cross-section .dirlist {
     margin: 0;
 }
 
-.fetch-row {
-    display: grid;
-    grid-template-columns: 10ch minmax(0, 1fr);
-    gap: var(--space-s);
+.cross-section a,
+.cross-section a:visited {
+    color: var(--main-link-unvisited-color);
+    font-weight: var(--weight-bold);
 }
 
-.fetch-kv dt {
-    color: var(--main-header-color);
+.cross-section li::after {
+    content: "";
+    left: calc(-1 * (var(--icon-gutter) + var(--space-m)));
+    top: calc((var(--leading) - 1) * 0.5em);
+    width: var(--space-m);
+    aspect-ratio: 1;
+    opacity: 0;
+    transition: opacity var(--duration-quick);
 }
 
-.fetch-kv dd {
-    margin: 0;
+.cross-section li:hover::after,
+.cross-section li:focus-within::after {
+    opacity: 1;
 }
 
-.fetch-diag {
-    margin: var(--space-s) 0 0;
-    padding: var(--space-s);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    border: var(--line-hairline) solid var(--panel-border-color);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-float);
-}
+@media screen and (min-width: 561px) {
+    .cross-section li {
+        grid-template-columns: var(--label-width) minmax(0, 1fr);
+    }
 
-/* one block per output line, with a hanging indent */
-.fetch-diag .term-line {
-    display: block;
-    padding-left: 2ch;
-    text-indent: -2ch;
-}
+    .cross-section .name {
+        grid-column: 1;
+    }
 
-.fetch-diag .term-indent {
-    padding-left: 4ch;
-    text-indent: -4ch;
+    .cross-section .desc {
+        grid-column: 2;
+    }
 }
 
 @media screen and (max-width: 560px) {
-    .fetch {
-        --avatar-size: var(--space-2xl);
-        column-gap: var(--space-m);
-        row-gap: 0;
+    .open-water {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .fetch-right {
-        display: contents;
-    }
-
-    .fetch-left {
-        grid-row: 1 / span 3;
-    }
-
-    .fetch-title,
-    .fetch-bar,
-    .fetch-subtitle {
-        grid-column: 2;
-    }
-
-    .fetch-kv,
-    .fetch-diag {
-        grid-column: 1 / -1;
-    }
-
-    .fetch-row {
-        display: block;
-        padding-left: 2ch;
-        text-indent: -2ch;
-    }
-
-    .fetch-kv dt,
-    .fetch-kv dd {
-        display: inline;
-    }
-
-    .fetch-kv dt::after {
-        content: ": ";
-    }
-
-    .fetch-finger .term-pad {
+    .open-water .diver {
         display: none;
     }
+}
 
-    .fetch-finger .term-col {
-        display: block;
+.diver {
+    position: relative;
+    width: var(--diver-size);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 var(--space-s) var(--space-xl) var(--shadow-color);
+}
+
+.diver img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.diver::before,
+.diver::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+.diver::before {
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+        inset 0 0 0 var(--line-rule) color-mix(in oklab, var(--color-sunlight) var(--ladder-3), transparent),
+        inset 0 calc(-1 * var(--space-m)) var(--space-xl) color-mix(in oklab, var(--color-sunlight) var(--ladder-1), transparent);
+}
+
+.diver::after {
+    top: var(--space-m);
+    left: var(--space-l);
+    width: var(--space-xl);
+    height: var(--space-s);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--color-sunlight) var(--ladder-3), transparent);
+    transform: rotate(var(--tilt-highlight));
+}
+
+.diver.is-bobbing {
+    animation: bob var(--bob-period) ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(calc(-1 * var(--space-xs)));
     }
+}
+
+/* ===== Reading ===== */
+.layer-surface article {
+    border: 0;
+    border-radius: var(--radius-pocket);
+    background: radial-gradient(ellipse at top,
+            color-mix(in oklab, var(--color-sunlight) calc(var(--ladder-faint) * pow(var(--ratio), 2)), transparent),
+            color-mix(in oklab, var(--color-sunlight) calc(var(--ladder-faint) / var(--ratio)), transparent) var(--ladder-4));
+    box-shadow:
+        inset 0 var(--line-hairline) 0 color-mix(in oklab, var(--color-sunlight) var(--ladder-3), transparent),
+        0 var(--space-s) var(--space-xl) var(--shadow-color);
+}
+
+.layer-surface tbody tr:nth-child(even) {
+    background: none;
+}
+
+/* ===== About ===== */
+.profile {
+    display: grid;
+    grid-template-columns: var(--diver-size) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: start;
+    margin-bottom: var(--space-xl);
+}
+
+.profile-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    min-width: 0;
+}
+
+.profile-name {
+    margin: 0;
+    font-size: var(--text-xl);
+}
+
+.profile-on {
+    font-size: var(--text-base);
+    font-weight: normal;
+    color: var(--muted-color);
+}
+
+.profile-subtitle {
+    margin: 0;
+    font-style: italic;
+    color: var(--muted-color);
+}
+
+.dive-colours {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.dive-colours span {
+    width: var(--marker-round);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 var(--line-hairline) color-mix(in oklab, var(--color-sunlight) var(--ladder-4), transparent);
+}
+
+.profile-rows {
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
+    gap: var(--space-2xs) var(--space-s);
+    margin: 0;
+    font-size: var(--text-s);
+}
+
+.profile-rows dt {
+    color: var(--muted-color);
+}
+
+.profile-rows dd {
+    margin: 0;
+}
+
+@media screen and (max-width: 560px) {
+    .profile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ===== Who and where ===== */
+.fetch-user,
+.fetch-host {
+    font-weight: var(--weight-bold);
+}
+
+.fetch-user {
+    color: var(--color-user);
+}
+
+.fetch-host {
+    color: var(--color-host);
 }
 
 /* ===== End of surface.css ===== */

@@ -1,0 +1,6 @@
+{{- with resources.Get (site.Params.avatarAsset | default "img/avatar.jpg") }}
+{{- $img := .Fill "320x320 q85" }}
+<div class="diver{{ if $.bob }} is-bobbing{{ end }}">
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" />
+</div>
+{{- end }}

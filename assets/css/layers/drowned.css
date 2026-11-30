@@ -13,11 +13,11 @@
     --dot-radius: 50%;
     --dot-fill: var(--color-bone);
     --dot-current-border: var(--color-bone);
-    --dot-glow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-bone) var(--mix-5), transparent);
+    --dot-glow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-bone) var(--ladder-5), transparent);
 }
 
 .layer-drowned .cursor {
-    box-shadow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-lamp) var(--mix-5), transparent);
+    box-shadow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-lamp) var(--ladder-5), transparent);
 }
 
 /* ===== End of drowned.css ===== */

@@ -1,16 +1,26 @@
-{{- $entries := slice
-  (dict "kind" "page" "url" "/about/" "name" "about" "desc" "who are we")
-  (dict "kind" "page" "url" "/system-info/" "name" "system-info" "desc" "how are we here")
-  (dict "kind" "page" "url" "/contact/" "name" "contact" "desc" "where are we")
-  (dict "kind" "section" "url" site.Params.blogURL "name" "blog/" "desc" "thoughts & explanations")
-  (dict "kind" "section" "url" site.Params.wikiURL "name" "wiki/" "desc" "notes & connections")
-  (dict "kind" "external" "url" site.Params.gitURL "name" "git/" "desc" "projects & website")
+{{- $groups := slice
+  (slice
+    (dict "kind" "page" "url" "/about/" "name" "about" "desc" "who are we")
+    (dict "kind" "page" "url" "/system-info/" "name" "system-info" "desc" "how are we here")
+    (dict "kind" "page" "url" "/contact/" "name" "contact" "desc" "where are we"))
+  (slice
+    (dict "kind" "section" "url" site.Params.blogURL "name" "blog/" "desc" "thoughts & explanations")
+    (dict "kind" "section" "url" site.Params.wikiURL "name" "wiki/" "desc" "notes & connections"))
+  (slice
+    (dict "kind" "external" "url" site.Params.gitURL "name" "git/" "desc" "projects & website"))
 }}
-<ul class="dirlist">
-  {{- range $entries }}
-  <li class="dirlist-{{ .kind }}">
-    <span class="name"><a href="{{ .url }}" rel="noreferrer">{{ .name }}</a></span>
-    <span class="desc">{{ .desc }}</span>
-  </li>
-  {{- end }}
-</ul>
+<div class="open-water">
+  <nav class="cross-section" aria-label="{{ (urls.Parse site.BaseURL).Host }}">
+    {{- range $groups }}
+    <ul class="dirlist">
+      {{- range . }}
+      <li class="dirlist-{{ .kind }}">
+        <span class="name"><a href="{{ .url }}" rel="noreferrer">{{ .name }}</a></span>
+        <span class="desc">{{ .desc }}</span>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </nav>
+  {{- partial "surface/diver.html" (dict "bob" true) }}
+</div>
