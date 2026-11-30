@@ -567,15 +567,6 @@ article>:last-child {
     }
 }
 
-/* ===== Terminal output ===== */
-.term-prompt {
-    color: var(--muted-color);
-}
-
-.term-key {
-    color: var(--main-header-color);
-}
-
 /* ===== Utilities ===== */
 .visually-hidden {
     position: absolute;

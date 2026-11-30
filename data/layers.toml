@@ -73,5 +73,6 @@ cards = true
 depth = 4
 ladder = "below the charted layers"
 prompt = true
+head = 5
 colours = ["abyss", "bone"]
 host = "ab▒ss"

@@ -16,4 +16,34 @@
     --dot-glow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-bone) var(--ladder-5), transparent);
 }
 
+/* ===== The 404's readout ===== */
+.readout {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0 var(--space-m);
+    padding: var(--space-m);
+    font-size: var(--text-s);
+    border: var(--line-hairline) solid var(--panel-border-color);
+    border-radius: var(--radius-panel);
+    background: var(--panel-background);
+}
+
+.readout dt {
+    color: var(--muted-color);
+}
+
+.readout dt::after {
+    content: ":";
+}
+
+.readout dd {
+    margin: 0;
+}
+
+.readout-heading {
+    font-size: var(--text-base);
+    font-weight: inherit;
+    color: var(--main-text-color);
+}
+
 /* ===== End of drowned.css ===== */

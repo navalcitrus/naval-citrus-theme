@@ -1,32 +1,33 @@
 {{ define "main" }}
-<article>
+{{- $layer := partial "layer.html" . }}
+{{- $dirs := site.Sections }}
+{{- range $name, $terms := site.Taxonomies }}{{ if $terms }}{{ with site.GetPage $name }}{{ $dirs = $dirs | append . }}{{ end }}{{ end }}{{ end }}
+<header>
   <h1 class="post-title">404 // echoed response</h1>
-
   <p>No route resolved; a reply arrived.</p>
-
-  <pre><code><span class="term-key">RX:</span> unexpected echo
-<span class="term-key">ORIGIN:</span> --
-<span class="term-key">STATUS:</span> 404
-<span class="term-key">INFO:</span> falling back to known index</code></pre>
-
+</header>
+<dl class="readout">
+  <dt>RX</dt>
+  <dd>unexpected echo</dd>
+  <dt>ORIGIN</dt>
+  <dd>--</dd>
+  <dt>RANGE</dt>
+  <dd>below the charted floor</dd>
+  <dt>STATUS</dt>
+  <dd>404</dd>
+  <dt>INFO</dt>
+  <dd>falling back to known index</dd>
+</dl>
+<ul class="dirlist" aria-label="Known index">
+  <li class="dirlist-home"><span class="name"><a href="{{ site.Params.rootURL | default site.Home.RelPermalink }}">~</a></span></li>
+  {{- partial "dirlist.html" (dict "pages" $dirs) }}
+</ul>
+<section aria-labelledby="past-transmissions">
+  <h2 id="past-transmissions" class="readout-heading">Past transmissions:</h2>
   <ul class="dirlist">
-    <li class="dirlist-home"><span class="name"><a href="{{ .Site.Home.RelPermalink }}">home/</a></span></li>
-    {{- $pages := .Site.Sections -}}
-    {{- range .Site.Taxonomies -}}
-    {{- with .Page -}}
-    {{- $pages = $pages | append . -}}
-    {{- end -}}
-    {{- end }}
-    {{ partial "dirlist.html" (dict "pages" $pages) }}
+    {{- partial "dirlist.html" (dict "pages" (first $layer.head (where site.RegularPages.ByDate.Reverse "Date.IsZero" false))) }}
+    {{- partial "dirlist-kept.html" (safeHTML `<span data-requested="name">??</span>`) }}
   </ul>
-
-  {{- with first 5 .Site.RegularPages.ByDate.Reverse }}
-  <p>Past transmissions:</p>
-  <ul class="dirlist">
-    {{ partial "dirlist.html" (dict "pages" .) }}
-  </ul>
-  {{- end }}
-
-  <script src="{{ "/js/404.js" | relURL }}"></script>
-</article>
+</section>
+<script src='{{ "/js/404.js" | relURL }}'></script>
 {{ end }}
