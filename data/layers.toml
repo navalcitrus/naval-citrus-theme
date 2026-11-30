@@ -1,21 +1,23 @@
 # The layers of the dive, top to bottom.
 #
-#   depth    place on the depth ladder (1-3 are the sites, 4 is the ghost dot below them)
-#   ladder   the ladder's accessible label, after "Layer: "
+#   depth    place on the depth ladder
+#   ladder   the layer's name on the ladder
 #   dir      the site's directory in the prompt path, under `~`
-#   home     the site param holding the layer's address, for its ladder dot (the site's own dot is its home)
+#   home     the site param holding the layer's address, for its ladder dot
 #   badge    the bar carries the sticker pill with the favicon and site name
-#   lamp     the bar carries the lamp dot (the light itself is .layer-workshop::after, brand.css)
+#   lamp     the bar carries the lamp dot
 #   prompt   the line under the bar is a shell prompt
 #   specks   the sea carries drifting specks
 #   sunlight static sunlight shafts and glints at the top of the page
 #   ls/read  the commands that list a directory and print a page
 #   head     how many entries an index shows per group
-#   sort     "date": listings put the newest first (`ls -t`)
+#   sort     "date": listings put the newest first
 #   kept     an undated entry, not a page, at the end of the main section's listing
 #   meta     pages carry the meta strip (date, #tags) under their title
-#   colours  the layer's water and its light, from the palette (`--color-<name>`)
+#   backlinks  pages end with the paths that link to them
+#   colours  the layer's water and its light, from the palette
 #   host     overrides the prompt host
+#   sections settings for each section
 
 [surface]
 depth = 1
@@ -52,7 +54,20 @@ ls = "ls -li"
 read = "less"
 head = 5
 meta = true
+backlinks = true
 colours = ["deep", "glow"]
+
+[archive.sections.articles]
+prefix = "ART"
+verb = "filed"
+paginate = 50
+
+[archive.sections.notes]
+prefix = "NTE"
+verb = "logged"
+format = "2006-01-02 · 15:04 UTC"
+paginate = 12
+cards = true
 
 [drowned]
 depth = 4

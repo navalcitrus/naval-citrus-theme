@@ -6,6 +6,6 @@
   <h1 class="post-title">{{ $page.Title }}</h1>
   {{- end }}
   {{- if (partial "layer.html" $page).meta }}
-  {{- partial "post-meta.html" . }}
+  {{- partial "post-meta.html" $page }}
   {{- end }}
 </header>

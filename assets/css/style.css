@@ -493,6 +493,31 @@ article>:last-child {
     color: var(--muted-color);
 }
 
+.dirlist:has(.inode) li {
+    grid-template-columns: var(--label-width) var(--label-width) minmax(0, 1fr);
+}
+
+.dirlist .inode {
+    grid-column: 1;
+    font-size: var(--text-s);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-color);
+}
+
+.dirlist:has(.inode) .date {
+    grid-column: 2;
+}
+
+.dirlist:has(.inode) .name,
+.dirlist:has(.inode) .desc {
+    grid-column: 3;
+}
+
+.stub-marker {
+    font-size: var(--text-s);
+    color: var(--color-lamp);
+}
+
 .exec-marker {
     color: var(--accent-color);
 }
@@ -530,9 +555,15 @@ article>:last-child {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .dirlist:has(.inode) li {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
     .dirlist .name,
-    .dirlist .desc {
-        grid-column: 1;
+    .dirlist .desc,
+    .dirlist:has(.inode) .name,
+    .dirlist:has(.inode) .desc {
+        grid-column: 1 / -1;
     }
 }
 

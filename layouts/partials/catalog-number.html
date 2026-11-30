@@ -1,7 +1,6 @@
-{{- $section := .Section -}}
-{{- $prefix := "DOC" -}}
-{{- if eq $section "articles" -}}{{- $prefix = "ART" -}}{{- end -}}
-{{- if eq $section "notes" -}}{{- $prefix = "NTE" -}}{{- end -}}
-{{- $path := "" -}}
-{{- with .File -}}{{- $path = .Path -}}{{- else -}}{{- $path = .RelPermalink -}}{{- end -}}
-{{- printf "%s-%08X" $prefix (hash.FNV32a $path) -}}
+{{- $number := .Params.catalog -}}
+{{- $path := .RelPermalink }}{{ with .File }}{{ $path = .Path }}{{ end -}}
+{{- with (partial "layer.html" .).section.prefix -}}
+{{- if not $number }}{{ $number = printf "%s-%08X" . (hash.FNV32a $path) }}{{ end -}}
+{{- end -}}
+{{- return $number -}}

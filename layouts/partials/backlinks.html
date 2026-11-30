@@ -1,0 +1,14 @@
+{{- $target := . -}}
+{{- $links := slice -}}
+{{- range site.RegularPages }}{{ if and (ne . $target) (strings.Contains .Content $target.RelPermalink) }}{{ $links = $links | append . }}{{ end }}{{ end -}}
+{{- with $links }}
+<aside class="backlinks" aria-label="Pages that link here">
+  <p class="prompt">{{ partial "prompt.html" (dict "page" site.Home "command" (printf "grep -rl %s" (partial "shell-name.html" $target))) }}</p>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">
+      {{- range after 1 .Ancestors.Reverse }}{{ partial "shell-name.html" . }}/{{ end }}{{ partial "shell-name.html" . }}.md</a></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}

@@ -1,6 +1,11 @@
 {{ define "main" }}
-<article>
+{{- $layer := partial "layer.html" . }}
+<article{{ if $layer.section.cards }} class="card"{{ end }}>
   {{- partial "post-header.html" (dict "page" .) }}
   {{ .Content }}
+  {{- if and $layer.section.cards .Params.stub }}
+  <span class="stamp">uncharted</span>
+  {{- end }}
 </article>
+{{- if $layer.backlinks }}{{ partial "backlinks.html" . }}{{ end }}
 {{ end }}

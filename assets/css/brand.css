@@ -57,12 +57,15 @@
     --label-width: 12ch;
     --icon-gutter: calc(1em * pow(var(--ratio), 2));
     --diver-size: calc(var(--space-2xl) * pow(var(--ratio), 4));
+    --card-lines: 3;
     --gutter-left: max(var(--space-m), env(safe-area-inset-left, 0px));
     --gutter-right: max(var(--space-m), env(safe-area-inset-right, 0px));
 
     /* The HUD */
     --hud-line-height: var(--space-l);
     --hud-bar-height: calc(var(--hud-line-height) + 2 * var(--space-s));
+    --hud-prompt-at: calc(var(--space-l) + var(--hud-bar-height) + var(--space-xs) + var(--hud-line-height) / 2);
+    --hud-height: calc(var(--hud-prompt-at) + var(--hud-line-height) / 2 + var(--space-xl) + var(--line-rule));
 
     /* Markers */
     --marker-round: var(--space-s);
@@ -89,6 +92,7 @@
     --angle-sun: 112deg;
     --tilt-stamp: -8deg;
     --tilt-highlight: -32deg;
+    --tilt-card: calc(var(--tilt-stamp) / pow(var(--ratio), 10));
 
     /* Motion */
     --duration-quick: 0.2s;
@@ -139,6 +143,7 @@
     /* Workshop */
     --color-lamp: #d08a45;
     --color-brass: #9b7a4a;
+    --color-rust: #8a5a3c;
     --color-paper: #ecdcc0;
     --color-murk: #0b2f3d;
 
@@ -167,6 +172,11 @@
     --color-title-sunlit: color-mix(in oklab, var(--color-title), var(--color-sunlight) var(--ladder-3));
 
     --color-lamplight: color-mix(in oklab, var(--color-lamp), var(--color-paper) var(--ladder-4));
+
+    --color-bone-30: color-mix(in oklab, var(--color-bone), var(--color-whale) var(--ladder-2));
+    --color-bone-45: color-mix(in oklab, var(--color-bone), var(--color-whale) var(--ladder-3));
+    --color-rust-15: color-mix(in oklab, var(--color-rust), var(--color-void) var(--ladder-1));
+    --color-graphite: color-mix(in oklab, var(--color-trench), var(--color-whale) var(--ladder-2));
 
     --color-unlit: color-mix(in oklab, var(--color-trench), var(--color-whale) var(--ladder-1));
 }
@@ -260,10 +270,25 @@
     --water: var(--color-trench-30);
 }
 
-body {
+.card {
+    --main-text-color: var(--color-trench);
+    --main-title-color: var(--color-trench);
+    --main-header-color: var(--color-trench);
+    --main-link-unvisited-color: var(--color-mid);
+    --muted-color: var(--color-graphite);
+    --accent-color: var(--color-mid);
+    --edge-color: var(--color-mid);
+    --panel-background: var(--color-bone-30);
+    --focus-color: var(--color-mid);
+    --hover-light: var(--color-void);
+    color: var(--main-text-color);
+}
+
+body,
+.card {
     --ground: var(--ground-light, none), linear-gradient(180deg, var(--water), color-mix(in oklab, var(--water), var(--color-void) var(--ladder-2)));
     --main-link-visited-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--muted-color) var(--ladder-3));
-    --main-link-hover-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--color-sunlight) var(--ladder-3));
+    --main-link-hover-color: color-mix(in oklab, var(--main-link-unvisited-color), var(--hover-light, var(--color-sunlight)) var(--ladder-3));
     --nav-link-color: var(--path-color);
     --rule-color: color-mix(in oklab, var(--edge-color) var(--ladder-3), transparent);
     --panel-border-color: color-mix(in oklab, var(--edge-color) var(--ladder-4), transparent);

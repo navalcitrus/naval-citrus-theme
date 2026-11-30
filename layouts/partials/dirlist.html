@@ -1,6 +1,9 @@
 {{- $describe := .describe -}}
 {{- range .pages }}
 <li class="dirlist-{{ .Kind }}">
+  {{- if .IsPage }}{{ with partial "catalog-number.html" . }}
+  <span class="inode">{{ . }}</span>
+  {{- end }}{{ end }}
   {{- if or .IsPage (not .Date.IsZero) }}
   {{ partial "listing-date.html" .Date }}
   {{- end }}
@@ -10,6 +13,7 @@
     {{- else }}
     <a href="{{ .RelPermalink }}" rel="noreferrer">{{ partial "shell-name.html" . }}{{ cond .IsPage ".md" "/" }}</a>
     {{- end }}
+    {{- if .Params.stub }} <span class="stub-marker">uncharted</span>{{ end }}
     {{- if in .Params.tags "interactive" }}<span class="exec-marker">*<span class="visually-hidden"> (interactive)</span></span>{{ end }}
     {{- with .Pages.Len }} <span class="count">({{ . }} {{ cond (gt . 1) "children" "child" }})</span>{{ end }}
   </span>

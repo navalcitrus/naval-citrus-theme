@@ -1,0 +1,11 @@
+{{- if gt .TotalPages 1 }}
+<nav class="pager" aria-label="Pages">
+  {{- with .Prev }}
+  <a href="{{ .URL }}">previous page</a>
+  {{- end }}
+  <span class="pager-status">{{ if .HasNext }}--More-- (page {{ .PageNumber }} of {{ .TotalPages }}){{ else }}(END){{ end }}</span>
+  {{- with .Next }}
+  <a href="{{ .URL }}">next page</a>
+  {{- end }}
+</nav>
+{{- end }}

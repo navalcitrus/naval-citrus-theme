@@ -2,4 +2,6 @@
 {{- $siteName := site.Params.layer | default "workshop" -}}
 {{- $site := merge (index $layers $siteName) (dict "name" $siteName) -}}
 {{- $name := cond (eq .Kind "404") "drowned" $siteName -}}
-{{- return merge (index $layers $name) (dict "name" $name "site" $site) -}}
+{{- $layer := index $layers $name -}}
+{{- $section := index ($layer.sections | default dict) .Section | default dict -}}
+{{- return merge $layer (dict "name" $name "site" $site "section" $section) -}}

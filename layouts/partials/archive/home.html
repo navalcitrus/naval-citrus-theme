@@ -1,3 +1,11 @@
+{{- $head := (partial "layer.html" .).head -}}
+{{- range site.Sections }}
+{{- $cards := (partial "layer.html" .).section.cards }}
+{{- $pages := .Pages.ByDate.Reverse }}
 <ul class="dirlist">
-  {{- partial "dirlist.html" (dict "pages" site.Sections) }}
+  {{- partial "dirlist.html" (dict "pages" (slice .)) }}
+  {{- if $cards }}{{ partial "unreadable.html" (dict "section" . "rows" 1) }}
+  {{- else }}{{ partial "dirlist.html" (dict "pages" (first $head $pages)) }}{{ end }}
 </ul>
+{{- if $cards }}{{ partial "cards.html" (first (sub $head 1) $pages) }}{{ end }}
+{{- end }}

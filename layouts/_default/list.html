@@ -1,10 +1,17 @@
 {{ define "main" }}
 {{- $layer := partial "layer.html" . }}
+{{- $section := $layer.section }}
 {{- $pages := .Pages.ByLinkTitle }}
-{{- if eq $layer.sort "date" }}{{ $pages = .Pages.ByDate.Reverse }}{{ end }}
+{{- if or (eq $layer.sort "date") $section.cards }}{{ $pages = .Pages.ByDate.Reverse }}{{ end }}
+{{- $pager := false }}
+{{- $shown := $pages }}
+{{- with $section.paginate }}{{ $pager = $.Paginate $pages . }}{{ $shown = $pager.Pages }}{{ end }}
 <ul class="dirlist">
   {{- partial "dirlist-parent.html" . }}
-  {{- partial "dirlist.html" (dict "pages" $pages "describe" true) }}
+  {{- if $section.cards }}{{ partial "unreadable.html" (dict "section" . "rows" 2) }}
+  {{- else }}{{ partial "dirlist.html" (dict "pages" $shown "describe" true) }}{{ end }}
   {{- if and .IsSection (in site.Params.mainSections .Section) }}{{ with $layer.kept }}{{ partial "dirlist-kept.html" . }}{{ end }}{{ end }}
 </ul>
+{{- if $section.cards }}{{ partial "cards.html" $shown }}{{ end }}
+{{- with $pager }}{{ partial "pager.html" . }}{{ end }}
 {{ end }}

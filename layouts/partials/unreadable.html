@@ -1,0 +1,33 @@
+{{- $pages := .section.Pages.ByDate.Reverse -}}
+{{- $dated := first .rows (where $pages "Date.IsZero" false) -}}
+<li class="dirlist-error"><samp>ls: reading directory '{{ partial "shell-name.html" .section }}': Input/output error</samp></li>
+{{- range $row, $page := $dated }}
+{{- $inode := partial "catalog-number.html" $page }}
+{{- $date := $page.Date.Format "2006-01-02" }}
+<li class="dirlist-page is-corrupt" aria-hidden="true">
+  <span class="inode">{{ partial "inline/corrupt.html" (dict "text" $inode "row" $row "from" 0) }}</span>
+  <span class="date">{{ partial "inline/corrupt.html" (dict "text" $date "row" $row "from" (len $inode)) }}</span>
+  <span class="name">{{ partial "inline/corrupt.html" (dict "text" (partial "shell-name.html" $page) "row" $row "from" (add (len $inode) (len $date))) }}</span>
+</li>
+{{- end }}
+{{- range $i, $page := where $pages "Date.IsZero" true }}
+<li class="dirlist-page is-corrupt" aria-hidden="true">
+  <span class="inode">{{ partial "catalog-number.html" $page }}</span>
+  {{ partial "listing-date.html" nil }}
+  <span class="name">{{ partial "inline/corrupt.html" (dict "text" (partial "shell-name.html" $page) "row" (add (len $dated) $i) "from" 0) }}</span>
+</li>
+{{- end }}
+
+{{- define "partials/inline/corrupt.html" -}}
+{{- $r2x := 0.7548776662 }}{{ $r2y := 0.5698402910 -}}
+{{- $ladder1 := 0.15 -}}
+{{- $half := div $ladder1 2 -}}
+{{- $chars := slice -}}
+{{- range $i, $c := split .text "" -}}
+{{- $x := add 0.5 (add (mul (add $.from $i) $r2x) (mul $.row $r2y)) -}}
+{{- $at := sub $x (math.Floor $x) -}}
+{{- if and (ne $c " ") (lt $at $half) }}{{ $c = "░" }}{{ else if and (ne $c " ") (lt $at $ladder1) }}{{ $c = "▒" }}{{ end -}}
+{{- $chars = $chars | append $c -}}
+{{- end -}}
+{{- return delimit $chars "" -}}
+{{- end -}}

@@ -1,46 +1,24 @@
 {{- $current := . -}}
-<nav class="catalog-drawer" aria-label="Page navigation">
-  {{- with .CurrentSection -}}
-  {{- $siblings := .Pages.ByLinkTitle -}}
-  {{- $count := len $siblings -}}
-  <section class="catalog-block">
-    <h2 class="catalog-heading">{{ .Title }}</h2>
-    {{- if le $count 30 }}
-    <ul class="catalog-siblings">
-      {{- range $siblings }}
-      <li{{ if eq . $current }} class="current" aria-current="page" {{ end }}>
-        <a href="{{ .RelPermalink }}" rel="noreferrer">{{ .LinkTitle }}</a>
-        </li>
-        {{- end }}
-    </ul>
-    {{- else }}
-    {{- /* Group by first letter of LinkTitle. */ -}}
-    {{- $byLetter := dict -}}
-    {{- range $siblings -}}
-    {{- $letter := upper (substr .LinkTitle 0 1) -}}
-    {{- $list := index $byLetter $letter | default (slice) -}}
-    {{- $list = $list | append . -}}
-    {{- $byLetter = merge $byLetter (dict $letter $list) -}}
-    {{- end -}}
-    {{- $letters := slice -}}
-    {{- range $k, $_ := $byLetter }}{{ $letters = $letters | append $k }}{{ end -}}
-    {{- $letters = sort $letters -}}
-    {{- $currentLetter := upper (substr $current.LinkTitle 0 1) -}}
-    {{- range $letters }}
-    {{- $letter := . }}
-    {{- $open := eq $letter $currentLetter }}
-    <details class="catalog-letter-group" {{ if $open }} open{{ end }}>
-      <summary>{{ $letter }}</summary>
-      <ul class="catalog-siblings">
-        {{- range index $byLetter $letter }}
-        <li{{ if eq . $current }} class="current" aria-current="page" {{ end }}>
-          <a href="{{ .RelPermalink }}" rel="noreferrer">{{ .LinkTitle }}</a>
-          </li>
-          {{- end }}
-      </ul>
-    </details>
+{{- $head := (partial "layer.html" .).head -}}
+{{- with .CurrentSection }}
+{{- $cards := (partial "layer.html" .).section.cards }}
+{{- $entries := slice }}
+{{- range .Pages }}
+{{- $entries = $entries | append (dict "page" . "name" (cond $cards .LinkTitle (partial "shell-name.html" .))) }}
+{{- end }}
+{{- $entries = sort $entries "name" }}
+{{- $kept := where $entries "page.Date.IsZero" true }}
+{{- $entries = (where $entries "page.Date.IsZero" false) | append $kept }}
+{{- $at := 0 }}
+{{- range $i, $e := $entries }}{{ if eq $e.page $current }}{{ $at = $i }}{{ end }}{{ end }}
+{{- $window := after (math.Max 0 (sub $at $head)) (first (add $at $head 1) $entries) }}
+{{- range $kept }}{{ if not (in $window .) }}{{ $window = $window | append . }}{{ end }}{{ end }}
+<nav class="catalog-drawer" aria-label="{{ .Title }}">
+  <h2 class="catalog-heading"><a href="{{ .RelPermalink }}">{{ partial "shell-name.html" . }}</a>:</h2>
+  <ul class="catalog-siblings">
+    {{- range $window }}
+    <li><a href="{{ .page.RelPermalink }}" {{- if not .page.Date }} class="is-kept"{{ end }} {{- if eq .page $current }} aria-current="page"{{ end }}>{{ .name }}</a></li>
     {{- end }}
-    {{- end }}
-  </section>
-  {{- end }}
+  </ul>
 </nav>
+{{- end }}
