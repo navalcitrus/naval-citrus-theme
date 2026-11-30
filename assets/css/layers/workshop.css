@@ -8,4 +8,40 @@
     color: var(--color-lamp);
 }
 
+/* ===== Listings: entries cool as they leave the lamp ===== */
+.layer-workshop .dirlist li:not(.dirlist-kept) {
+    --away: var(--ladder-5);
+    --accent-color: color-mix(in oklab, var(--color-lamplight), var(--cold-color) var(--away));
+    color: var(--accent-color);
+}
+
+.layer-workshop .dirlist a:not(:hover) {
+    color: color-mix(in oklab, var(--main-title-color), var(--cold-color) var(--away));
+}
+
+.layer-workshop .dirlist-page:nth-child(1 of .dirlist-page) {
+    --away: 0%;
+}
+
+.layer-workshop .dirlist-page:nth-child(2 of .dirlist-page) {
+    --away: var(--ladder-1);
+}
+
+.layer-workshop .dirlist-page:nth-child(3 of .dirlist-page) {
+    --away: var(--ladder-2);
+}
+
+.layer-workshop .dirlist-page:nth-child(4 of .dirlist-page) {
+    --away: var(--ladder-3);
+}
+
+.layer-workshop .dirlist-page:nth-child(5 of .dirlist-page) {
+    --away: var(--ladder-4);
+}
+
+/* ===== Embeds ===== */
+.layer-workshop .embed-frame {
+    box-shadow: inset 0 0 var(--space-xl) color-mix(in oklab, var(--color-lamp) var(--ladder-faint), transparent);
+}
+
 /* ===== End of workshop.css ===== */

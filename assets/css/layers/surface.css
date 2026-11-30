@@ -243,7 +243,6 @@
     grid-template-columns: var(--diver-size) minmax(0, 1fr);
     gap: var(--space-l);
     align-items: start;
-    margin-bottom: var(--space-xl);
 }
 
 .profile-facts {

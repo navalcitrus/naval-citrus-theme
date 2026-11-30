@@ -1,7 +1,7 @@
 {{- $describe := .describe -}}
 {{- range .pages }}
 <li class="dirlist-{{ .Kind }}">
-  {{- if .IsPage }}
+  {{- if or .IsPage (not .Date.IsZero) }}
   {{ partial "listing-date.html" .Date }}
   {{- end }}
   <span class="name">

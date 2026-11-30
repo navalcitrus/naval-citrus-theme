@@ -36,6 +36,10 @@ main {
     padding-bottom: var(--space-2xl);
 }
 
+main>*+* {
+    margin-top: var(--space-xl);
+}
+
 footer {
     display: flex;
     justify-content: flex-end;
@@ -146,6 +150,62 @@ pre {
 
 li code {
     vertical-align: middle;
+}
+
+/* ===== Details ===== */
+article details {
+    padding-left: var(--icon-gutter);
+    border-bottom: var(--line-hairline) dotted var(--rule-color);
+}
+
+article summary {
+    position: relative;
+    padding: var(--space-xs) 0;
+    list-style: none;
+    cursor: pointer;
+    color: var(--main-link-unvisited-color);
+}
+
+article summary:hover {
+    color: var(--main-link-hover-color);
+}
+
+article summary::-webkit-details-marker {
+    display: none;
+}
+
+article summary::before {
+    content: "▶";
+    position: absolute;
+    left: calc(-1 * var(--icon-gutter));
+    width: 1em;
+    text-align: center;
+    transition: transform var(--duration-quick) ease-in-out;
+}
+
+article details[open]>summary::before {
+    transform: rotate(90deg);
+}
+
+/* ===== Embeds ===== */
+.embed {
+    margin: var(--space-l) 0;
+}
+
+.embed-frame {
+    --color-surface: var(--panel-border-color);
+    padding: var(--space-l);
+    background: var(--panel-background);
+    border: var(--line-hairline) solid var(--panel-border-color);
+    border-radius: var(--radius-panel);
+}
+
+.embed-frame>:first-child {
+    margin-top: 0;
+}
+
+.embed-frame>:last-child {
+    margin-bottom: 0;
 }
 
 /* ===== Tables ===== */
@@ -283,6 +343,10 @@ img {
     opacity: var(--ghost-opacity);
 }
 
+a.ladder-dot:hover::before {
+    background: var(--dot-color);
+}
+
 .hud-lamp {
     background: currentColor;
     box-shadow: 0 0 var(--glow-size) currentColor;
@@ -303,6 +367,7 @@ img {
     height: 1em;
     vertical-align: text-bottom;
     background: var(--cursor-color);
+    box-shadow: 0 0 var(--glow-size) color-mix(in oklab, var(--cursor-color) var(--ladder-5), transparent);
     animation: cursor-blink var(--cursor-blink) steps(1) infinite;
 }
 
@@ -329,8 +394,7 @@ img {
 }
 
 /* ===== Article panel ===== */
-article,
-.panel {
+article {
     padding: var(--space-l);
     background: var(--panel-background);
     border: var(--line-hairline) solid var(--panel-border-color);
@@ -343,6 +407,18 @@ article,
     font-size: var(--text-xl);
     color: var(--main-title-color);
     text-wrap: balance;
+}
+
+.post-title a {
+    text-decoration: none;
+}
+
+.post-title a:not(:hover) {
+    color: inherit;
+}
+
+article>:last-child {
+    margin-bottom: 0;
 }
 
 .post-meta {
@@ -372,7 +448,6 @@ article,
 
 /* ===== Directory listing ===== */
 .dirlist {
-    --icon-gutter: calc(1em * pow(var(--ratio), 2));
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
@@ -419,7 +494,7 @@ article,
 }
 
 .exec-marker {
-    color: var(--color-lamp);
+    color: var(--accent-color);
 }
 
 .dirlist-kept {

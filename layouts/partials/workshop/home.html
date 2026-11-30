@@ -1,6 +1,15 @@
-{{- $dirs := site.Sections -}}
-{{- range site.Taxonomies }}{{ with .Page }}{{ $dirs = $dirs | append . }}{{ end }}{{ end }}
+{{- $layer := partial "layer.html" . -}}
+{{- $posts := (site.GetPage (index site.Params.mainSections 0)).RegularPages.ByDate.Reverse -}}
+{{- with index $posts 0 }}
+<article>
+  {{- partial "post-header.html" (dict "page" . "link" true) }}
+  {{- with .Description }}
+  <p>{{ . }}</p>
+  {{- end }}
+</article>
+{{- end }}
 <ul class="dirlist">
   {{- partial "dirlist-parent.html" . }}
-  {{- partial "dirlist.html" (dict "pages" $dirs) }}
+  {{- partial "dirlist.html" (dict "pages" $posts "describe" true) }}
+  {{- with $layer.kept }}{{ partial "dirlist-kept.html" . }}{{ end }}
 </ul>

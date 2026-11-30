@@ -1,0 +1,11 @@
+{{- $page := .page -}}
+<header>
+  {{- if .link }}
+  <h2 class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+  {{- else }}
+  <h1 class="post-title">{{ $page.Title }}</h1>
+  {{- end }}
+  {{- if (partial "layer.html" $page).meta }}
+  {{- partial "post-meta.html" . }}
+  {{- end }}
+</header>

@@ -8,11 +8,7 @@
 {{- if not $segments -}}
 {{- $segments = slice -}}
 {{- with $site.dir }}{{ $segments = $segments | append (dict "name" . "url" site.Home.RelPermalink) }}{{ end -}}
-{{- $dirs := after 1 $page.Ancestors.Reverse -}}
-{{- if and $page.IsHome (eq $site.name "workshop") -}}
-{{- with site.GetPage (index site.Params.mainSections 0) }}{{ $dirs = $dirs | append . }}{{ end -}}
-{{- end -}}
-{{- range $dirs }}{{ $segments = $segments | append (dict "name" (partial "shell-name.html" .) "url" .RelPermalink) }}{{ end -}}
+{{- range after 1 $page.Ancestors.Reverse }}{{ $segments = $segments | append (dict "name" (partial "shell-name.html" .) "url" .RelPermalink) }}{{ end -}}
 {{- end -}}
 
 {{- /* The command */ -}}
@@ -28,7 +24,7 @@
 {{- $names := slice }}{{ range site.Sections }}{{ $names = $names | append (partial "shell-name.html" .) }}{{ end -}}
 {{- $command = printf "ls -lt %s | head -%d" (delimit $names " ") $site.head -}}
 {{- else -}}
-{{- $command = $site.ls -}}
+{{- $command = printf "%s %s" $site.ls (partial "shell-name.html" (site.GetPage (index site.Params.mainSections 0))) -}}
 {{- end -}}
 {{- end -}}
 

@@ -10,9 +10,18 @@
     {{- if $layer.lamp }}
     <span class="hud-lamp" aria-hidden="true"></span>
     {{- end }}
-    <span class="ladder" role="img" aria-label="Layer: {{ $layer.ladder }}">
-      {{- range seq 4 }}<span class="ladder-dot{{ if eq . $layer.depth }} is-current{{ end }}{{ if eq . 4 }} is-ghost{{ end }}"></span>{{ end -}}
-    </span>
+    <nav class="ladder" aria-label="Layers">
+      {{- range sort hugo.Data.layers "depth" }}
+      {{- $current := eq .depth $layer.depth }}
+      {{- $url := "" }}
+      {{- if eq .depth $layer.site.depth }}{{ $url = site.Home.RelPermalink }}{{ else if .home }}{{ $url = index site.Params (lower .home) }}{{ end }}
+      {{- if $url }}
+      <a class="ladder-dot{{ if $current }} is-current{{ end }}" href="{{ $url }}" aria-label="{{ .ladder }}" {{- if $current }} aria-current="true"{{ end }}></a>
+      {{- else }}
+      <span class="ladder-dot is-ghost{{ if $current }} is-current{{ end }}" {{- if $current }} role="img" aria-label="{{ .ladder }}"{{ else }} aria-hidden="true"{{ end }}></span>
+      {{- end }}
+      {{- end }}
+    </nav>
   </div>
   {{- if $layer.prompt }}
   <nav class="hud-line prompt" aria-label="Location">

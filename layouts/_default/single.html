@@ -1,11 +1,6 @@
 {{ define "main" }}
 <article>
-  <header>
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{- if (partial "layer.html" .).meta }}
-    {{- partial "post-meta.html" (dict "page" .) }}
-    {{- end }}
-  </header>
+  {{- partial "post-header.html" (dict "page" .) }}
   {{ .Content }}
 </article>
 {{ end }}
