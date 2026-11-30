@@ -1,11 +1,30 @@
-<header>
-  <nav>
-    <span class="breadcrumbs-label">Index of</span>
-    <ol class="breadcrumbs">
-      {{- range .Ancestors.Reverse }}
-      <li><a href="{{ .RelPermalink }}" rel="noreferrer">{{ .Title }}</a></li>
-      {{- end }}
-      <li><a href="{{ .RelPermalink }}" rel="noreferrer">{{ with .File }}{{ .ContentBaseName }}.md{{ else }}{{ .Title }}{{ end }}</a></li>
-    </ol>
+{{- $layer := partial "layer.html" . -}}
+<header class="hud">
+  <div class="hud-bar">
+    {{- if $layer.badge }}
+    <span class="hud-badge">
+      {{- with site.Params.favicon }}<img src="{{ . | relURL }}" alt="" width="32" height="32" />{{ end -}}
+      {{ site.Title }}
+    </span>
+    {{- end }}
+    {{- if $layer.lamp }}
+    <span class="hud-lamp" aria-hidden="true"></span>
+    {{- end }}
+    <span class="ladder" role="img" aria-label="Layer: {{ $layer.ladder }}">
+      {{- range seq 4 }}<span class="ladder-dot{{ if eq . $layer.depth }} is-current{{ end }}{{ if eq . 4 }} is-ghost{{ end }}"></span>{{ end -}}
+    </span>
+  </div>
+  {{- if $layer.prompt }}
+  <nav class="hud-line prompt" aria-label="Location">
+    {{- partial "prompt.html" (dict "page" . "live" true) -}}
   </nav>
+  {{- else }}
+  {{- $host := (urls.Parse site.BaseURL).Host }}
+  <nav class="hud-line breadcrumb" aria-label="Location">
+    {{- if .IsHome }}<span aria-current="page">{{ $host }}</span>
+    {{- else }}<a href="{{ site.Home.RelPermalink }}">{{ $host }}</a>
+    {{- range after 1 .Ancestors.Reverse }} / <a href="{{ .RelPermalink }}">{{ partial "shell-name.html" . }}</a>{{ end }} / <span aria-current="page">{{ partial "shell-name.html" . }}</span>
+    {{- end -}}
+  </nav>
+  {{- end }}
 </header>

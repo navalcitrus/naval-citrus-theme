@@ -25,19 +25,14 @@
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'{{ if .Params.wasm }} 'wasm-unsafe-eval'{{ end }}; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" />
 
-  {{- /* Bundle all stylesheets (brand, base, syntax, and any per-site extras) into one fingerprinted file. */ -}}
-  {{- $brand := resources.Get "css/brand.css" -}}
-  {{- $style := resources.Get "css/style.css" -}}
-  {{- $syntax := resources.Get "css/syntax.css" -}}
+  {{- /* Bundle all stylesheets into one fingerprinted file: brand, base and syntax, the site's layer and the
+         Drowned World, then the site's own extras for its embeds. */ -}}
+  {{- $paths := slice "css/brand.css" "css/style.css" "css/syntax.css" -}}
+  {{- $paths = $paths | append (printf "css/layers/%s.css" (partial "layer.html" .).site.name) "css/layers/drowned.css" -}}
+  {{- with .Site.Params.extraStyles }}{{ $paths = $paths | append . }}{{ end -}}
   {{- $styles := slice -}}
-  {{- with $brand }}{{ $styles = $styles | append . }}{{ end -}}
-  {{- with $style }}{{ $styles = $styles | append . }}{{ end -}}
-  {{- with $syntax }}{{ $styles = $styles | append . }}{{ end -}}
-  {{- /* Site-specific */ -}}
-  {{- range .Site.Params.extraStyles -}}
-  {{- with resources.Get . -}}
-  {{- $styles = $styles | append . -}}
-  {{- end -}}
+  {{- range $paths -}}
+  {{- with resources.Get . }}{{ $styles = $styles | append . }}{{ end -}}
   {{- end -}}
 
   {{- $bundleName := default "css/site-bundle.css" .Site.Params.cssBundleName -}}

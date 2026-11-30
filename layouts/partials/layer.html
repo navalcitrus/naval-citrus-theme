@@ -1,0 +1,5 @@
+{{- $layers := hugo.Data.layers -}}
+{{- $siteName := site.Params.layer | default "workshop" -}}
+{{- $site := merge (index $layers $siteName) (dict "name" $siteName) -}}
+{{- $name := cond (eq .Kind "404") "drowned" $siteName -}}
+{{- return merge (index $layers $name) (dict "name" $name "site" $site) -}}

@@ -1,0 +1,64 @@
+{{- $avatarPath := default "img/avatar.jpg" .Site.Params.avatarAsset -}}
+{{- $img := resources.Get $avatarPath -}}
+
+<div class="fetch">
+
+    <div class="fetch-left">
+        {{- with $img -}}
+        {{- $thumb := .Fit "220x220 q85" -}}
+        <img class="fetch-avatar" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}"
+            height="{{ $thumb.Height }}" alt="Profile illustration" />
+        {{- else -}}
+        <div class="fetch-avatar fetch-avatar--placeholder" aria-hidden="true">::</div>
+        {{- end -}}
+    </div>
+
+    <div class="fetch-right">
+        {{- $user := default (lower .Site.Title) .Site.Params.fetchUser -}}
+        {{- $host := default "abyss" .Site.Params.fetchHost -}}
+
+        <div class="fetch-title">
+            <span class="fetch-user">{{ $user }}</span>
+            <span class="fetch-at">@</span>
+            <span class="fetch-host">{{ $host }}</span>
+        </div>
+
+        <div class="fetch-bar" aria-hidden="true">
+            <span class="swatch s1"></span><span class="swatch s2"></span><span class="swatch s3"></span>
+            <span class="swatch s4"></span><span class="swatch s5"></span><span class="swatch s6"></span>
+            <span class="swatch s7"></span><span class="swatch s8"></span>
+        </div>
+
+        {{- with .Params.subtitle -}}
+        <p class="fetch-subtitle">{{ . }}</p>
+        {{- end -}}
+
+        {{- with .Params.stats -}}
+        <dl class="fetch-kv">
+            {{- range . -}}
+            <div class="fetch-row">
+                <dt>{{ .label }}</dt>
+                <dd>{{ .value | markdownify }}</dd>
+            </div>
+            {{- end -}}
+        </dl>
+        {{- end -}}
+        {{- with .Params.diag -}}
+        <pre class="fetch-diag"><code>
+            {{- range $i, $line := split . "\n" -}}
+            {{- if $i }}{{ "\n" }}{{ end -}}
+            {{- if hasPrefix $line "$" -}}
+            <span class="term-prompt">{{ $line }}</span>
+            {{- else if in $line ":" -}}
+            {{- $kv := split $line ":" -}}
+            <span class="term-key">{{ index $kv 0 }}:</span>{{ delimit (after 1 $kv) ":" }}
+            {{- else -}}
+            {{ $line }}
+            {{- end -}}
+            {{- end -}}
+        </code></pre>
+        {{- end -}}
+        {{- partial "surface/about-finger.html" . -}}
+    </div>
+
+</div>

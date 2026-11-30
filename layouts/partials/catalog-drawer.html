@@ -1,0 +1,46 @@
+{{- $current := . -}}
+<nav class="catalog-drawer" aria-label="Page navigation">
+  {{- with .CurrentSection -}}
+  {{- $siblings := .Pages.ByLinkTitle -}}
+  {{- $count := len $siblings -}}
+  <section class="catalog-block">
+    <h2 class="catalog-heading">{{ .Title }}</h2>
+    {{- if le $count 30 }}
+    <ul class="catalog-siblings">
+      {{- range $siblings }}
+      <li{{ if eq . $current }} class="current" aria-current="page" {{ end }}>
+        <a href="{{ .RelPermalink }}" rel="noreferrer">{{ .LinkTitle }}</a>
+        </li>
+        {{- end }}
+    </ul>
+    {{- else }}
+    {{- /* Group by first letter of LinkTitle. */ -}}
+    {{- $byLetter := dict -}}
+    {{- range $siblings -}}
+    {{- $letter := upper (substr .LinkTitle 0 1) -}}
+    {{- $list := index $byLetter $letter | default (slice) -}}
+    {{- $list = $list | append . -}}
+    {{- $byLetter = merge $byLetter (dict $letter $list) -}}
+    {{- end -}}
+    {{- $letters := slice -}}
+    {{- range $k, $_ := $byLetter }}{{ $letters = $letters | append $k }}{{ end -}}
+    {{- $letters = sort $letters -}}
+    {{- $currentLetter := upper (substr $current.LinkTitle 0 1) -}}
+    {{- range $letters }}
+    {{- $letter := . }}
+    {{- $open := eq $letter $currentLetter }}
+    <details class="catalog-letter-group" {{ if $open }} open{{ end }}>
+      <summary>{{ $letter }}</summary>
+      <ul class="catalog-siblings">
+        {{- range index $byLetter $letter }}
+        <li{{ if eq . $current }} class="current" aria-current="page" {{ end }}>
+          <a href="{{ .RelPermalink }}" rel="noreferrer">{{ .LinkTitle }}</a>
+          </li>
+          {{- end }}
+      </ul>
+    </details>
+    {{- end }}
+    {{- end }}
+  </section>
+  {{- end }}
+</nav>

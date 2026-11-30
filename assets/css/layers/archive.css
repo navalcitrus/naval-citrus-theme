@@ -1,0 +1,249 @@
+/* ===== Start of archive.css ===== */
+
+.layer-archive .hud-bar {
+    --dot-size: var(--marker-square);
+    --dot-border: var(--line-hairline);
+    --dot-radius: 0;
+    --dot-color: var(--color-title);
+    --dot-fill: var(--color-glow);
+    --dot-current-border: var(--color-glow);
+    --dot-glow: 0 0 var(--glow-size) var(--color-glow);
+}
+
+body.has-drawer {
+    max-width: calc(var(--drawer-width) + var(--space-xl) + var(--column-width));
+    display: grid;
+    grid-template-columns: var(--drawer-width) minmax(0, var(--column-width));
+    column-gap: var(--space-xl);
+    align-content: start;
+}
+
+body.has-drawer>* {
+    grid-column: 2;
+}
+
+body.has-drawer>.catalog-drawer {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+}
+
+@media screen and (max-width: 960px) {
+    body.has-drawer {
+        max-width: var(--column-width);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.has-drawer>.catalog-drawer {
+        grid-column: 1;
+        grid-row: auto;
+        order: 1;
+        position: static;
+        padding-top: var(--space-l);
+        border-top: var(--line-hairline) dotted var(--rule-color);
+    }
+
+    body.has-drawer>footer {
+        order: 2;
+    }
+}
+
+.catalog-drawer {
+    position: sticky;
+    top: var(--space-m);
+    align-self: start;
+    font-size: var(--text-s);
+    line-height: var(--leading-tight);
+}
+
+.catalog-heading,
+.connections-title {
+    margin: 0 0 var(--space-s);
+    font-size: var(--text-s);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--main-title-color);
+}
+
+.catalog-block+.catalog-block {
+    margin-top: var(--space-l);
+}
+
+.catalog-siblings,
+.connections-list,
+.wiki-entries,
+.specimen-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.catalog-siblings li {
+    padding: var(--space-2xs) 0 var(--space-2xs) var(--space-s);
+    border-left: var(--line-rule) solid transparent;
+}
+
+.catalog-siblings li.current {
+    border-left-color: var(--main-link-unvisited-color);
+    background: var(--highlight-color);
+}
+
+.catalog-siblings li.current>a {
+    color: var(--main-link-hover-color);
+}
+
+.catalog-letter-group {
+    margin: var(--space-xs) 0;
+}
+
+.catalog-letter-group>summary {
+    padding: var(--space-2xs) 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--text-s);
+    letter-spacing: var(--tracking-caps);
+    color: var(--main-title-color);
+}
+
+.catalog-letter-group>summary::-webkit-details-marker {
+    display: none;
+}
+
+.catalog-number {
+    padding: 0 var(--space-2xs);
+    font-size: var(--text-s);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--muted-color);
+    border: var(--line-hairline) solid var(--panel-border-color);
+    border-radius: var(--radius-panel);
+}
+
+.log-timestamp {
+    white-space: nowrap;
+}
+
+.field-report,
+.specimen {
+    position: relative;
+    margin: 0;
+}
+
+.wiki-entries {
+    margin-top: var(--space-l);
+    border-top: var(--line-hairline) dotted var(--rule-color);
+}
+
+.wiki-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-xs) 0;
+    border-bottom: var(--line-hairline) dotted var(--rule-color);
+}
+
+.wiki-entry-title,
+.specimen-title a,
+.connections-list a,
+.catalog-siblings a {
+    text-decoration: none;
+}
+
+.wiki-entry-date {
+    justify-self: end;
+    font-size: var(--text-s);
+    font-style: italic;
+    color: var(--muted-color);
+}
+
+.wiki-entry.stub .wiki-entry-title::after {
+    content: " · uncharted";
+    font-size: var(--text-s);
+    color: var(--color-lamp);
+}
+
+@media screen and (max-width: 560px) {
+    .wiki-entry {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .wiki-entry .catalog-number {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+/* note cards: two to the column, then one */
+.specimen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+}
+
+@media screen and (max-width: 560px) {
+    .specimen-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.specimen-grid .specimen {
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--space-s) var(--space-m);
+}
+
+.specimen-grid .specimen-meta {
+    gap: var(--space-xs);
+    margin: 0 0 var(--space-xs);
+    padding-bottom: var(--space-xs);
+}
+
+.specimen-title {
+    margin: var(--space-xs) 0;
+    font-size: var(--text-base);
+}
+
+.specimen-summary {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--text-s);
+}
+
+.uncharted-stamp {
+    position: absolute;
+    top: var(--space-m);
+    right: var(--space-m);
+    z-index: 1;
+    padding: var(--space-2xs) var(--space-s);
+    font-size: var(--text-s);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    color: var(--color-lamp);
+    border: var(--line-rule) solid currentColor;
+    border-radius: var(--radius-panel);
+    transform: rotate(var(--tilt-stamp));
+    pointer-events: none;
+}
+
+.specimen-grid .uncharted-stamp {
+    top: auto;
+    bottom: var(--space-s);
+}
+
+.connections {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: var(--line-hairline) dotted var(--rule-color);
+    font-size: var(--text-s);
+}
+
+.connections-list li {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0 var(--space-m);
+    align-items: center;
+    padding: var(--space-2xs) 0;
+}
+
+/* ===== End of archive.css ===== */

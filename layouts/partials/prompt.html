@@ -1,0 +1,48 @@
+{{- /* A shell prompt */ -}}
+{{- $page := .page -}}
+{{- $layer := partial "layer.html" $page -}}
+{{- $site := $layer.site -}}
+
+{{- /* The working directory */ -}}
+{{- $segments := .segments -}}
+{{- if not $segments -}}
+{{- $segments = slice -}}
+{{- with $site.dir }}{{ $segments = $segments | append (dict "name" . "url" site.Home.RelPermalink) }}{{ end -}}
+{{- $dirs := after 1 $page.Ancestors.Reverse -}}
+{{- if and $page.IsHome (eq $site.name "workshop") -}}
+{{- with site.GetPage (index site.Params.mainSections 0) }}{{ $dirs = $dirs | append . }}{{ end -}}
+{{- end -}}
+{{- range $dirs }}{{ $segments = $segments | append (dict "name" (partial "shell-name.html" .) "url" .RelPermalink) }}{{ end -}}
+{{- end -}}
+
+{{- /* The command */ -}}
+{{- $command := .command -}}
+{{- if not $command -}}
+{{- if eq $page.Kind "404" -}}
+{{- $command = `fetch <span data-requested="path">??</span>` -}}
+{{- else if $page.IsPage -}}
+{{- $command = printf "%s %s.md" $site.read (partial "shell-name.html" $page) -}}
+{{- else if not $page.IsHome -}}
+{{- $command = printf "%s %s" $site.ls (partial "shell-name.html" $page) -}}
+{{- else if $site.head -}}
+{{- $names := slice }}{{ range site.Sections }}{{ $names = $names | append (partial "shell-name.html" .) }}{{ end -}}
+{{- $command = printf "ls -lt %s | head -%d" (delimit $names " ") $site.head -}}
+{{- else -}}
+{{- $command = $site.ls -}}
+{{- end -}}
+{{- end -}}
+
+{{- $user := site.Params.fetchUser | default (lower site.Title) -}}
+{{- $host := $layer.host | default site.Params.fetchHost | default "abyss" -}}
+{{- $root := site.Params.rootURL | default site.Home.RelPermalink -}}
+{{- $last := sub (len $segments) 1 -}}
+<span class="nc-host"><span class="prompt-host">{{ $user }}@{{ $host }}</span>:</span>
+{{- if .live -}}
+<span class="prompt-path"><a href="{{ $root }}">~</a>
+{{- range $i, $segment := $segments }}/<a href="{{ .url }}">
+{{- if lt $i $last }}<span class="nc-full">{{ .name }}</span><span class="nc-short">{{ substr .name 0 1 }}</span>
+{{- else }}{{ .name }}{{ end }}</a>
+{{- end }}</span>$ {{ $command | safeHTML }} <span class="cursor" aria-hidden="true"></span>
+{{- else -}}
+<span class="prompt-path">~{{ range $segments }}/{{ .name }}{{ end }}</span>$ {{ $command | safeHTML }}
+{{- end -}}

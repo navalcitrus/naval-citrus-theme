@@ -1,0 +1,10 @@
+{{- if .sunlight }}
+<div class="sunlight" aria-hidden="true"><span class="glint"></span><span class="glint"></span></div>
+{{- end }}
+{{- if .specks }}
+<div class="sea" aria-hidden="true">
+  {{- range slice "far" "mid" "near" }}
+  <span class="sea-layer sea-{{ . }}"><span class="sea-drift"></span></span>
+  {{- end }}
+</div>
+{{- end }}

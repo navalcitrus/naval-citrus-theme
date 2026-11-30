@@ -1,0 +1,6 @@
+{{- $name := .Title -}}
+{{- if .File }}{{ $name = .File.ContentBaseName }}
+{{- else if eq .Kind "taxonomy" }}{{ $name = .Data.Plural }}
+{{- else if eq .Kind "term" }}{{ $name = .Data.Term }}
+{{- end -}}
+{{- return $name -}}

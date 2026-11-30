@@ -1,0 +1,229 @@
+/* ===== Start of surface.css ===== */
+
+.layer-surface .hud {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.layer-surface .hud-bar {
+    --dot-border: var(--line-rule);
+    --dot-color: var(--color-ink);
+    --dot-fill: var(--color-citrus);
+    --ghost-color: var(--color-ink);
+    padding: 0 var(--space-2xs);
+    background: var(--color-cream);
+    color: var(--color-ink);
+    border: var(--line-sticker) solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--offset-sticker) var(--offset-sticker) 0 var(--color-ink);
+}
+
+.hud-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-size: var(--text-s);
+}
+
+.hud-badge img {
+    width: var(--space-xl);
+    height: var(--space-xl);
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.layer-surface .breadcrumb a {
+    color: var(--main-link-unvisited-color);
+}
+
+.fetch {
+    --avatar-size: calc(var(--space-2xl) * var(--ratio));
+    display: grid;
+    grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: start;
+}
+
+.fetch-avatar {
+    display: block;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    margin: 0;
+    object-fit: cover;
+    background: var(--surface-soft);
+    border: var(--line-hairline) solid var(--panel-border-color);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-float);
+}
+
+.fetch-avatar--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-color);
+}
+
+.fetch-title {
+    margin: 0;
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-medium);
+    color: var(--main-title-color);
+}
+
+.fetch-at {
+    color: var(--muted-color);
+}
+
+.fetch-user {
+    color: var(--main-title-color);
+}
+
+.fetch-host {
+    color: var(--main-header-color);
+}
+
+.fetch-bar {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--space-2xs);
+    margin: var(--space-xs) 0 var(--space-s);
+}
+
+.fetch-bar .swatch {
+    height: var(--space-xs);
+    border: var(--line-hairline) solid var(--panel-border-color);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-float);
+}
+
+.fetch-bar .s1 {
+    background: var(--color-surface);
+}
+
+.fetch-bar .s2 {
+    background: var(--color-mid);
+}
+
+.fetch-bar .s3 {
+    background: var(--color-deep);
+}
+
+.fetch-bar .s4 {
+    background: var(--color-abyss);
+}
+
+.fetch-bar .s5 {
+    background: var(--main-header-color);
+}
+
+.fetch-bar .s6 {
+    background: var(--main-title-color);
+}
+
+.fetch-bar .s7 {
+    background: var(--main-link-visited-color);
+}
+
+.fetch-bar .s8 {
+    background: var(--main-link-hover-color);
+}
+
+.fetch-subtitle {
+    margin: 0 0 var(--space-s);
+    color: var(--muted-color);
+}
+
+.fetch-kv {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+}
+
+.fetch-row {
+    display: grid;
+    grid-template-columns: 10ch minmax(0, 1fr);
+    gap: var(--space-s);
+}
+
+.fetch-kv dt {
+    color: var(--main-header-color);
+}
+
+.fetch-kv dd {
+    margin: 0;
+}
+
+.fetch-diag {
+    margin: var(--space-s) 0 0;
+    padding: var(--space-s);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: var(--line-hairline) solid var(--panel-border-color);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-float);
+}
+
+/* one block per output line, with a hanging indent */
+.fetch-diag .term-line {
+    display: block;
+    padding-left: 2ch;
+    text-indent: -2ch;
+}
+
+.fetch-diag .term-indent {
+    padding-left: 4ch;
+    text-indent: -4ch;
+}
+
+@media screen and (max-width: 560px) {
+    .fetch {
+        --avatar-size: var(--space-2xl);
+        column-gap: var(--space-m);
+        row-gap: 0;
+    }
+
+    .fetch-right {
+        display: contents;
+    }
+
+    .fetch-left {
+        grid-row: 1 / span 3;
+    }
+
+    .fetch-title,
+    .fetch-bar,
+    .fetch-subtitle {
+        grid-column: 2;
+    }
+
+    .fetch-kv,
+    .fetch-diag {
+        grid-column: 1 / -1;
+    }
+
+    .fetch-row {
+        display: block;
+        padding-left: 2ch;
+        text-indent: -2ch;
+    }
+
+    .fetch-kv dt,
+    .fetch-kv dd {
+        display: inline;
+    }
+
+    .fetch-kv dt::after {
+        content: ": ";
+    }
+
+    .fetch-finger .term-pad {
+        display: none;
+    }
+
+    .fetch-finger .term-col {
+        display: block;
+    }
+}
+
+/* ===== End of surface.css ===== */

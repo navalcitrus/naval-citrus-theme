@@ -1,0 +1,23 @@
+/* ===== Start of drowned.css ===== */
+
+.layer-drowned .hud-bar {
+    --dot-size: var(--marker-square);
+    --dot-border: var(--line-hairline);
+    --dot-radius: 0;
+    --dot-color: var(--color-unlit);
+    background: none;
+}
+
+.layer-drowned .ladder-dot.is-current::before {
+    --dot-size: var(--marker-round);
+    --dot-radius: 50%;
+    --dot-fill: var(--color-bone);
+    --dot-current-border: var(--color-bone);
+    --dot-glow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-bone) var(--mix-5), transparent);
+}
+
+.layer-drowned .cursor {
+    box-shadow: 0 0 var(--glow-size) color-mix(in oklab, var(--color-lamp) var(--mix-5), transparent);
+}
+
+/* ===== End of drowned.css ===== */

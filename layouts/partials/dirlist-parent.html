@@ -1,0 +1,5 @@
+{{- $up := "" -}}
+{{- with .Parent }}{{ $up = .RelPermalink }}{{ else }}{{ $up = site.Params.rootURL }}{{ end -}}
+{{- with $up }}
+<li class="dirlist-parent"><span class="name"><a href="{{ . }}" rel="noreferrer">..</a></span></li>
+{{- end }}

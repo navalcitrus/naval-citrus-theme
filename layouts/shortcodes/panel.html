@@ -1,0 +1,4 @@
+<div class='panel{{ with .Get "class" }} {{ . }}{{ end }}' {{ with .Get "id" }} id='{{ . }}' {{ end }} {{ with
+    .Get "style" }} style='{{ . | safeCSS }}' {{ end }}>
+    {{ .Inner | markdownify }}
+</div>

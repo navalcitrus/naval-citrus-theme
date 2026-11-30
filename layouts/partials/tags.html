@@ -1,0 +1,7 @@
+{{- with .GetTerms "tags" }}
+<ul class="post-tags">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}" rel="noreferrer">#{{ partial "shell-name.html" . }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,15 @@
+{{- $verb := .verb | default "published" -}}
+{{- $format := .format | default site.Params.dateFormat | default "2006-01-02" -}}
+{{- $catalog := .catalog -}}
+{{- with .page }}
+<div class="post-meta">
+  {{- if $catalog }}
+  <span class="catalog-number">{{ partial "catalog-number.html" . }}</span>
+  {{- end }}
+  {{- if .Date }}
+  <time class="published-on" datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'>{{ $verb }} {{ .Date.Format
+    $format }}</time>
+  {{- end }}
+  {{- partial "tags.html" . }}
+</div>
+{{- end }}

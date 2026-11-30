@@ -1,0 +1,36 @@
+{{- with .Params.finger -}}
+{{- $user := default (lower site.Title) site.Params.fetchUser -}}
+{{- $host := default "abyss" site.Params.fetchHost -}}
+{{- $login := default $user .login -}}
+{{- $name := default site.Params.author.name .name -}}
+{{- $dir := default (printf "/%s/%s" $host $login) .directory -}}
+{{- $shell := default "/bin/fish" .shell -}}
+{{- $l := len (printf "Login: %s" $login) -}}
+{{- $d := len (printf "Directory: %s" $dir) -}}
+{{- $w := add 3 (cond (gt $l $d) $l $d) -}}
+<pre class="fetch-diag fetch-finger"><code><span class="term-line"><span class="term-prompt">$ finger {{ $login }}</span>
+</span><span class="term-line"><span class="term-key">Login:</span> {{ $login }}<span class="term-pad">{{ strings.Repeat (sub $w $l) " " }}</span><span class="term-col"><span class="term-key">Name:</span> {{ $name }}
+</span></span><span class="term-line"><span class="term-key">Directory:</span> {{ $dir }}<span class="term-pad">{{ strings.Repeat (sub $w $d) " " }}</span><span class="term-col"><span class="term-key">Shell:</span> {{ $shell }}
+</span></span>
+{{- with .since -}}
+<span class="term-line">On since {{ (time .).Format "Mon Jan _2 15:04 2006" }} (UTC){{ with $.Params.finger.tty }} on {{ . }}{{ end }}
+</span>
+{{- end -}}
+{{- with .mail -}}
+<span class="term-line">{{ $.RenderString . }}
+</span>
+{{- end -}}
+{{- with .project -}}
+<span class="term-line"><span class="term-key">Project:</span> {{ $.RenderString . }}
+</span>
+{{- end -}}
+{{- with .plan -}}
+<span class="term-line"><span class="term-key">Plan:</span>
+</span>
+{{- range . -}}
+<span class="term-line term-indent">  {{ $.RenderString . }}
+</span>
+{{- end -}}
+{{- end -}}
+<span class="term-line"><span class="term-cursor" aria-hidden="true"></span></span></code></pre>
+{{- end -}}

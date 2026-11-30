@@ -1,0 +1,7 @@
+<span class="date">
+  {{- if and . (not .IsZero) -}}
+  <time datetime='{{ .Format "2006-01-02" }}'>{{ .Format (site.Params.dateFormat | default "2006-01-02") }}</time>
+  {{- else -}}
+  No Date
+  {{- end -}}
+</span>

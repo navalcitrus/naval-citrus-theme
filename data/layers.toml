@@ -1,0 +1,45 @@
+# The layers of the dive, top to bottom.
+#
+#   depth    place on the depth ladder (1-3 are the sites, 4 is the ghost dot below them)
+#   ladder   the ladder's accessible label, after "Layer: "
+#   dir      the site's directory in the prompt path, under `~`
+#   badge    the bar carries the sticker pill with the favicon and site name
+#   lamp     the bar carries the lamp dot (the light itself is .layer-workshop::after, brand.css)
+#   prompt   the line under the bar is a shell prompt
+#   specks   the sea carries drifting specks
+#   sunlight static sunlight shafts and glints at the top of the page
+#   ls/read  the commands that list a directory and print a page
+#   head     how many entries an index shows per group
+
+[surface]
+depth = 1
+ladder = "surface, first of three"
+badge = true
+specks = true
+sunlight = true
+
+[workshop]
+depth = 2
+ladder = "blog, second of three"
+dir = "blog"
+lamp = true
+prompt = true
+specks = true
+ls = "ls -t"
+read = "cat"
+
+[archive]
+depth = 3
+ladder = "wiki, third of three"
+dir = "wiki"
+prompt = true
+specks = true
+ls = "ls -li"
+read = "less"
+head = 5
+
+[drowned]
+depth = 4
+ladder = "below the charted layers"
+host = "ab▒ss"
+prompt = true

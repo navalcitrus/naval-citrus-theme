@@ -1,0 +1,11 @@
+/* ===== Start of workshop.css ===== */
+
+/* ===== HUD: glass, with the lamp ===== */
+.layer-workshop .hud-bar {
+    --dot-color: var(--color-lamp);
+    border-width: var(--line-medium);
+    border-radius: var(--radius-glass);
+    color: var(--color-lamp);
+}
+
+/* ===== End of workshop.css ===== */

@@ -1,31 +1,29 @@
 {{ define "main" }}
 <article>
-  <h1 class="post-title glitch" data-text="404 // echoed response">404 // echoed response</h1>
+  <h1 class="post-title">404 // echoed response</h1>
 
   <p>No route resolved; a reply arrived.</p>
 
-  <pre><code><span class="term-prompt">$ fetch {{ "..." }}<span id="missing-path">/unknown</span></span>
-<span class="term-key">RX:</span> unexpected echo
+  <pre><code><span class="term-key">RX:</span> unexpected echo
 <span class="term-key">ORIGIN:</span> --
 <span class="term-key">STATUS:</span> 404
-<span class="term-key">INFO:</span> falling back to known index
-<span class="term-cursor" aria-hidden="true"></span></code></pre>
+<span class="term-key">INFO:</span> falling back to known index</code></pre>
 
   <ul class="dirlist">
-    <li class="dirlist-home"><a href="{{ .Site.Home.RelPermalink }}">home/</a></li>
+    <li class="dirlist-home"><span class="name"><a href="{{ .Site.Home.RelPermalink }}">home/</a></span></li>
     {{- $pages := .Site.Sections -}}
     {{- range .Site.Taxonomies -}}
     {{- with .Page -}}
     {{- $pages = $pages | append . -}}
     {{- end -}}
     {{- end }}
-    {{ partial "dirlist.html" $pages }}
+    {{ partial "dirlist.html" (dict "pages" $pages) }}
   </ul>
 
   {{- with first 5 .Site.RegularPages.ByDate.Reverse }}
   <p>Past transmissions:</p>
   <ul class="dirlist">
-    {{ partial "dirlist.html" . }}
+    {{ partial "dirlist.html" (dict "pages" .) }}
   </ul>
   {{- end }}
 

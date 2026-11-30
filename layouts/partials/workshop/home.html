@@ -1,0 +1,6 @@
+{{- $dirs := site.Sections -}}
+{{- range site.Taxonomies }}{{ with .Page }}{{ $dirs = $dirs | append . }}{{ end }}{{ end }}
+<ul class="dirlist">
+  {{- partial "dirlist-parent.html" . }}
+  {{- partial "dirlist.html" (dict "pages" $dirs) }}
+</ul>

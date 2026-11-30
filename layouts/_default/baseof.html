@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}en-US{{ end }}">
 {{- partial "head.html" . -}}
+{{- $layer := partial "layer.html" . -}}
+{{- $drawer := and (eq $layer.name "archive") .IsPage -}}
 
-<body>
+<body class="layer-{{ $layer.name }}{{ if $drawer }} has-drawer{{ end }}">
+  {{- partial "sea.html" $layer -}}
   {{- partial "header.html" . -}}
-  <hr />
+  {{- if $drawer }}{{ partial "catalog-drawer.html" . }}{{ end }}
   <main>
     {{ block "main" . -}}{{- end }}
   </main>

@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="about">
+    <header>
+        <h1 class="post-title">{{ .Title }}</h1>
+    </header>
+    <section class="about-dossier">
+        {{ partial "surface/about-dossier.html" . }}
+    </section>
+    <section class="about-body">
+        {{ .Content }}
+    </section>
+    {{- with .GetTerms "tags" }}
+    <footer>
+        <ul class="post-tags">
+            {{- range . }}
+            <li><a href="{{ .RelPermalink }}" rel="noreferrer">#{{ .LinkTitle }}</a></li>
+            {{- end }}
+        </ul>
+    </footer>
+    {{- end }}
+</article>
+{{ end }}

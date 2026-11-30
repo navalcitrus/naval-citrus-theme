@@ -1,0 +1,16 @@
+{{- $entries := slice
+  (dict "kind" "page" "url" "/about/" "name" "about" "desc" "who are we")
+  (dict "kind" "page" "url" "/system-info/" "name" "system-info" "desc" "how are we here")
+  (dict "kind" "page" "url" "/contact/" "name" "contact" "desc" "where are we")
+  (dict "kind" "section" "url" site.Params.blogURL "name" "blog/" "desc" "thoughts & explanations")
+  (dict "kind" "section" "url" site.Params.wikiURL "name" "wiki/" "desc" "notes & connections")
+  (dict "kind" "external" "url" site.Params.gitURL "name" "git/" "desc" "projects & website")
+}}
+<ul class="dirlist">
+  {{- range $entries }}
+  <li class="dirlist-{{ .kind }}">
+    <span class="name"><a href="{{ .url }}" rel="noreferrer">{{ .name }}</a></span>
+    <span class="desc">{{ .desc }}</span>
+  </li>
+  {{- end }}
+</ul>
