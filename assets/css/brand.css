@@ -30,9 +30,9 @@
         transition: none !important;
     }
 
-    body::before {
-        display: none;
+    body {
         /* Remove bubble effect */
+        --bubbles: none, none, none, none, none, none;
     }
 
     .post-title::after {
@@ -78,13 +78,24 @@ body {
     text-align: left;
     letter-spacing: 0.03em;
 
-    background-image: linear-gradient(to bottom,
+    /* Bubbles: layers of the body's own background, which paints the whole page, so they
+       repeat all the way down (a positioned ::before only covered the first screen).
+       Alphas carry the old layer's 0.9 opacity. */
+    --bubbles:
+        radial-gradient(circle at 75% 30%, rgba(255, 255, 255, 0.036) 1px, transparent 1px),
+        radial-gradient(circle at 25% 61%, rgba(255, 255, 255, 0.027) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 46% 82%, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.027) 1px, transparent 1px),
+        radial-gradient(circle at 93% 76%, rgba(255, 255, 255, 0.036) 2px, transparent 2px),
+        radial-gradient(circle at 63% 54%, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-image: var(--bubbles), linear-gradient(to bottom,
             var(--color-surface) 0%,
             var(--color-mid) 20%,
             var(--color-deep) 45%,
             var(--color-abyss) 80%);
-    background-size: 100% 600px;
-    background-repeat: repeat-x;
+    /* Use prime numbers to reduce pattern recognition; the gradient last, under the bubbles */
+    background-size: 193px 227px, 149px 151px, 211px 191px, 97px 113px, 173px 181px, 139px 163px, 100% 600px;
+    background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat-x;
     background-color: var(--color-abyss);
 
     line-height: 1.7;
@@ -95,29 +106,6 @@ body {
     min-height: 100vh;
     overflow-wrap: break-word;
     word-wrap: break-word;
-}
-
-body::before {
-    /* Bubbles */
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    background-image:
-        radial-gradient(circle at 75% 30%, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at 25% 61%, rgba(255, 255, 255, 0.03) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 46% 82%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        radial-gradient(circle at 93% 76%, rgba(255, 255, 255, 0.04) 2px, transparent 2px),
-        radial-gradient(circle at 63% 54%, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    /* Use prime numbers to reduce pattern recognition */
-    background-size: 193px 227px, 149px 151px, 211px 191px, 97px 113px, 173px 181px, 139px 163px;
-    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.9;
 }
 
 /* ===== Links ===== */
