@@ -28,4 +28,4 @@
 {{- with $u.Fragment -}}{{- $linkurl = printf "%s#%s" $linkurl . -}}{{- end -}}
 {{- end -}}
 {{- end -}}
-<a href="{{ $linkurl | safeURL }}"{{ with .Title }} title="{{ trim . " " }}"{{ end }}{{ with $relval }} rel="{{ trim . " " }}"{{ end }}{{ with $targetval }} target="{{ trim . " " }}"{{ end }}{{ with $classval }} class="{{ trim . " " }}"{{ end }}>{{ .Text | safeHTML }}</a>
+<a href="{{ $linkurl | safeURL }}"{{ with .Title }} title='{{ trim . " " }}'{{ end }}{{ with $relval }} rel='{{ trim . " " }}'{{ end }}{{ with $targetval }} target='{{ trim . " " }}'{{ end }}{{ with $classval }} class='{{ trim . " " }}'{{ end }}>{{ .Text | safeHTML }}</a>

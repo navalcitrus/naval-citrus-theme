@@ -143,6 +143,7 @@ pre {
     margin: var(--space-l) 0;
     padding: var(--space-m);
     overflow-x: auto;
+    scrollbar-color: var(--panel-border-color) transparent;
     border: var(--line-hairline) solid var(--panel-border-color);
     border-radius: var(--radius-panel);
     box-shadow: var(--shadow-float);
@@ -214,6 +215,7 @@ table {
     width: 100%;
     margin: var(--space-l) 0;
     overflow-x: auto;
+    scrollbar-color: var(--panel-border-color) transparent;
     border-collapse: collapse;
 }
 

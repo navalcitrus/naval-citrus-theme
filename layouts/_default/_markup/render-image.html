@@ -32,9 +32,9 @@
 {{- $fallbackW := index $usable (sub (len $usable) 1) -}}
 {{- $fallback := $img.Resize (printf "%dx q82" $fallbackW) -}}
 <picture>
-<source type="image/avif" srcset="{{ delimit $avif ", " }}" sizes="{{ $sizes }}">
-<source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
-<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $orig ", " }}" sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $title }} title="{{ . }}"{{ end }}>
+<source type="image/avif" srcset='{{ delimit $avif ", " }}' sizes="{{ $sizes }}">
+<source type="image/webp" srcset='{{ delimit $webp ", " }}' sizes="{{ $sizes }}">
+<img src="{{ $fallback.RelPermalink }}" srcset='{{ delimit $orig ", " }}' sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $title }} title="{{ . }}"{{ end }}>
 </picture>
 {{- else -}}
 <img src="{{ $src | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $title }} title="{{ . }}"{{ end }}>

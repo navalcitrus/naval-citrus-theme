@@ -232,13 +232,17 @@ body.has-drawer>.catalog-drawer {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    body.has-drawer>*,
     body.has-drawer>.catalog-drawer {
         grid-column: 1;
+    }
+
+    body.has-drawer>.catalog-drawer {
         grid-row: auto;
         order: 1;
         position: static;
         margin-top: 0;
-        padding-top: var(--space-l);
+        padding: var(--space-l) 0 var(--space-2xl);
         border-top: var(--line-hairline) dotted var(--rule-color);
     }
 

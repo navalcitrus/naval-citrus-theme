@@ -167,6 +167,8 @@
 
     --color-text-30: color-mix(in oklab, var(--color-text), var(--color-whale) var(--ladder-2));
     --color-text-45: color-mix(in oklab, var(--color-text), var(--color-whale) var(--ladder-3));
+    --color-title-45: color-mix(in oklab, var(--color-title), var(--color-whale) var(--ladder-3));
+    --color-shallows: color-mix(in oklab, var(--color-surface), var(--color-title) var(--ladder-2));
 
     --color-text-sunlit: color-mix(in oklab, var(--color-text), var(--color-sunlight) var(--ladder-4));
     --color-title-sunlit: color-mix(in oklab, var(--color-title), var(--color-sunlight) var(--ladder-3));
@@ -186,7 +188,6 @@
     --shadow-color: color-mix(in oklab, var(--color-void) var(--ladder-2), transparent);
     --highlight-color: color-mix(in oklab, var(--color-glow) var(--ladder-1), transparent);
     --wash-color: color-mix(in oklab, var(--color-deep) var(--ladder-2), transparent);
-    --surface-soft: color-mix(in oklab, var(--color-surface), var(--color-sunlight) var(--ladder-faint));
     --abyss-soft: color-mix(in oklab, var(--color-abyss), var(--color-sunlight) var(--ladder-faint));
 }
 
