@@ -1,8 +1,9 @@
 name = "Naval Citrus"
 license = "MIT"
-licenselink = ""
-description = ""
-homepage = "navalcitrus.net"
+licenselink = "https://github.com/navalcitrus/naval-citrus-theme/blob/main/LICENSE"
+description = "navalcitrus.net's blog and wiki as layers a dive."
+homepage = "https://navalcitrus.net/"
+min_version = "0.170.0"
 
 [author]
     name = "Naval Citrus"

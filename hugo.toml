@@ -1,3 +1,7 @@
 [params]
     fetchUser = 'naval-citrus'
     fetchHost = 'abyss'
+
+[module]
+    [module.hugoVersion]
+        min = '0.170.0'
