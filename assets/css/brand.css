@@ -22,11 +22,19 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Fira Math';
+    src: url("/fonts/FiraMath-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
 /* ===== Scales ===== */
 :root {
     --ratio: 1.25;
 
     --font-mono: 'Fira Code', 'Courier New', monospace;
+    --font-math: 'Fira Math', 'STIX Two Math', 'Cambria Math', math;
     --font-hand: 'Caveat', cursive;
 
     /* Type */

@@ -5,3 +5,10 @@
 [module]
     [module.hugoVersion]
         min = '0.170.0'
+
+[markup]
+    [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+            block = [['$$', '$$'], ['\[', '\]']]
+            inline = [['$', '$'], ['\(', '\)']]

@@ -1,0 +1,12 @@
+{{- /* Typesets TeX as MathML while the site builds, so it needs no JavaScript and screen readers can read it.
+       A mistake in the TeX fails the build. */ -}}
+{{- $block := eq .Type "block" -}}
+{{- with try (transform.ToMath .Inner (dict "output" "mathml" "displayMode" $block)) -}}
+  {{- with .Err -}}
+    {{- errorf "Math: %s: %s" . $.Position -}}
+  {{- else -}}
+    {{- /* The annotation repeats the TeX source. Browsers hide it, but feed readers and text browsers don't. */ -}}
+    {{- $math := .Value | replaceRE `(?s)<annotation.*?</annotation>` "" | partial "math-letters.html" | safeHTML -}}
+    {{- if $block }}<div class="math">{{ $math }}</div>{{ else }}{{ $math }}{{ end -}}
+  {{- end -}}
+{{- end -}}

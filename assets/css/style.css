@@ -153,6 +153,19 @@ li code {
     vertical-align: middle;
 }
 
+/* ===== Math ===== */
+math {
+    font-family: var(--font-math);
+    font-style: normal;
+    letter-spacing: normal;
+}
+
+.math {
+    margin: var(--space-l) 0;
+    overflow-x: auto;
+    scrollbar-color: var(--panel-border-color) transparent;
+}
+
 /* ===== Details ===== */
 article details {
     padding-left: var(--icon-gutter);
@@ -364,13 +377,14 @@ a.ladder-dot:hover::before {
 }
 
 .cursor {
-    display: inline-block;
-    width: 1ch;
-    height: 1em;
-    vertical-align: text-bottom;
     background: var(--cursor-color);
     box-shadow: 0 0 var(--glow-size) color-mix(in oklab, var(--cursor-color) var(--ladder-5), transparent);
     animation: cursor-blink var(--cursor-blink) steps(1) infinite;
+}
+
+/* A real character, so the block fills the same cell as the text it follows. */
+.cursor::before {
+    content: "\00a0";
 }
 
 @keyframes cursor-blink {
