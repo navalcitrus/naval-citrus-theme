@@ -22,6 +22,7 @@
     font-display: swap;
 }
 
+/* Fira Math 0.5 with its MATH table repaired: Chrome rejects the published one, and brackets stop stretching. */
 @font-face {
     font-family: 'Fira Math';
     src: url("/fonts/FiraMath-Regular.woff2") format("woff2");
